@@ -58,7 +58,9 @@ def test_round_trip_matches_the_imported_graph(osm_ds, tmp_path):
         p, e = f["properties"], got[eid]
         assert (e["from"], e["to"], e["length_km"], e["surface"]) == (p["from"], p["to"], p["length_km"], p["surface"])
         assert all(e[k] == bool(p.get(k)) for k, _ in FLAGS)
-        assert e["coords"] == pytest.approx([tuple(c) for c in f["geometry"]["coordinates"]], abs=1e-5)
+        flat = [v for pt in e["coords"] for v in pt]
+        want = [float(v) for c in f["geometry"]["coordinates"] for v in c[:2]]
+        assert flat == pytest.approx(want, abs=1e-5)
     assert len(d["pieces"]) < len(d["eids"])                     # both directions share geometry
     nodes = dict(zip(d["nodes"], undelta(d["nxy"], 1e6)))
     assert nodes["A"] == pytest.approx((51.17, 43.65)) and nodes["n4"] == pytest.approx((52.0, 43.6))
