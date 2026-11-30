@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "safetrip/answer.schema.json",
+  "title": "One line of ask output",
+  "type": "object",
+  "required": ["qid", "answer", "citations", "abstained"],
+  "properties": {
+    "qid": {"type": "string"},
+    "answer": {"type": "string"},
+    "citations": {"type": "array", "items": {"type": "string",
+      "pattern": "^(kb:place:[^#]+#[A-Za-z0-9_]+|calc:[^#]+#.+)$"}},
+    "abstained": {"type": "boolean"},
+    "lang": {"enum": ["kk", "ru", "en"], "description": "Only with --verbose"},
+    "intent": {"type": "string", "description": "Only with --verbose"},
+    "missing": {"type": "array", "items": {"type": "string"}, "description": "Only with --verbose"}
+  }
+}

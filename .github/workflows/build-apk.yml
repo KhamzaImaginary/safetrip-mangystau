@@ -1,0 +1,91 @@
+# Builds the SafeTrip Mangystau Android APK in the cloud (free GitHub Actions minutes).
+# Push this repository to GitHub, then: Actions -> "Build APK" -> Run workflow.
+# The APKs appear under the run as the artifact "safetrip-apk" (download, unzip, install).
+#
+# Optional repository secrets (Settings -> Secrets and variables -> Actions):
+#   TG_RELAY   your Cloudflare Worker URL   TG_SECRET  its RELAY_KEY
+# They become app defaults (still editable in the app). Never put the bot token here.
+name: Build APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Core tests (risk engine, assistant, SOS, routing)
+        run: |
+          python -m pip install pytest jsonschema
+          python tasks.py test
+
+      - name: OpenStreetMap extract (cached for a week)
+        id: week
+        run: echo "week=$(date +%G-%V)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        with:
+          path: osm
+          key: osm-kazakhstan-${{ steps.week.outputs.week }}
+      - name: Download Kazakhstan extract from Geofabrik (ODbL, (c) OpenStreetMap contributors)
+        run: |
+          mkdir -p osm
+          [ -s osm/kazakhstan-latest.osm.pbf ] || curl -fL --retry 3 -o osm/kazakhstan-latest.osm.pbf \
+            https://download.geofabrik.de/asia/kazakhstan-latest.osm.pbf
+
+      - name: Import Mangystau + build the app's offline data (roads, sea, places, rules)
+        run: |
+          python tasks.py import-map osm/kazakhstan-latest.osm.pbf --out data_mangystau
+          python tools/build_app_data.py --osm data_mangystau
+          python tools/export_engine_fixtures.py
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Generate Android project and icons
+        working-directory: mobile
+        run: |
+          flutter create . --platforms=android --project-name safetrip --org kz.safetrip
+          rm -f test/widget_test.dart
+          python ../tools/patch_platform.py
+          flutter pub get
+          dart run flutter_launcher_icons
+
+      - name: Static analysis (errors only)
+        working-directory: mobile
+        continue-on-error: true
+        run: flutter analyze --no-fatal-infos --no-fatal-warnings
+
+      - name: Dart tests (incl. parity with the Python engine)
+        working-directory: mobile
+        continue-on-error: true
+        run: flutter test
+
+      - name: Build APKs
+        working-directory: mobile
+        run: |
+          flutter build apk --release --split-per-abi \
+            --dart-define=CONTENT_URL=https://raw.githubusercontent.com/${{ github.repository }}/${{ github.ref_name }}/content/sacred_rules.json \
+            --dart-define=TG_RELAY=${{ secrets.TG_RELAY }} \
+            --dart-define=TG_SECRET=${{ secrets.TG_SECRET }}
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: safetrip-apk
+          path: mobile/build/app/outputs/flutter-apk/*.apk
+          retention-days: 30

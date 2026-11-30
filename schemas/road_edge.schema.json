@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "safetrip/road_edge.schema.json",
+  "title": "Properties of one directed edge in geo/roads.geojson",
+  "type": "object",
+  "required": ["id", "from", "to", "length_km", "surface"],
+  "properties": {
+    "id": {"type": "string"},
+    "from": {"type": "string"},
+    "to": {"type": "string"},
+    "length_km": {"type": "number", "exclusiveMinimum": 0},
+    "surface": {"enum": ["asphalt", "grader", "dirt", "offroad"]},
+    "offroad": {"type": "boolean"},
+    "requires_4wd": {"type": "boolean"},
+    "no_coverage": {"type": "boolean"},
+    "sor": {"type": "boolean"},
+    "open_terrain": {"type": "boolean"},
+    "restricted": {"type": "boolean"},
+    "zone": {"type": "string", "description": "Permit zone ID when restricted"}
+  }
+}

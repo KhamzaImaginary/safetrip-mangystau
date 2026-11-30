@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "safetrip/trip.schema.json",
+  "title": "Trip (one line of trips_*.jsonl)",
+  "type": "object",
+  "required": ["trip_id", "days"],
+  "properties": {
+    "trip_id": {"type": "string"},
+    "days": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["day", "nodes"],
+        "properties": {
+          "day": {"type": "integer", "minimum": 1},
+          "nodes": {"type": "array", "items": {"type": "string"}, "minItems": 1,
+                    "description": "Required graph nodes, in order"},
+          "start_at": {"type": "string", "description": "ISO 8601 with +05:00"},
+          "stops": {"type": "array", "items": {
+            "type": "object", "required": ["node", "duration_min"],
+            "properties": {"node": {"type": "string"}, "duration_min": {"type": "number", "minimum": 0}}}},
+          "night_windows": {"type": "array", "items": {
+            "type": "object", "required": ["node", "sunset_at", "next_sunrise_at"],
+            "properties": {"node": {"type": "string"}, "sunset_at": {"type": "string"}, "next_sunrise_at": {"type": "string"}}}},
+          "weather": {"$ref": "#/$defs/weather"},
+          "segment_weather": {"type": "object", "additionalProperties": {"$ref": "#/$defs/weather"},
+                              "description": "Keyed by edge ID or segment ID (e.g. 'A-C'); overrides day/trip weather"}
+        }
+      }
+    },
+    "point_types": {"type": "object", "additionalProperties": {"enum": ["settlement", "overnight", "camp", "sight", "sacred", "fuel", "waypoint"]},
+                    "description": "Node ID -> point type. 'settlement'/'overnight' nodes are checked for after_sunset"},
+    "vehicle": {"type": "object", "properties": {
+      "drive": {"type": "string", "description": "4WD/AWD count as all-wheel drive; anything else does not"},
+      "full_range_km": {"type": "number", "exclusiveMinimum": 0},
+      "fuel_fraction": {"type": "number", "minimum": 0, "maximum": 1}}},
+    "vehicles": {"type": "integer", "minimum": 1},
+    "people": {"type": "integer", "minimum": 1},
+    "water_l": {"type": "number", "minimum": 0},
+    "weather": {"$ref": "#/$defs/weather"},
+    "fuel_available": {"type": "array", "items": {"type": "string"},
+                       "description": "Node IDs where refuelling is available in this scenario"},
+    "camps": {"type": "array", "items": {
+      "type": "object", "required": ["id", "day"],
+      "properties": {"id": {"type": "string"}, "day": {"type": "integer"}, "node": {"type": "string"},
+                     "coordinates": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2},
+                     "cliff_distance_m": {"type": "number", "minimum": 0}}}},
+    "permit_zones": {"type": "array", "items": {
+      "type": "object", "required": ["id"],
+      "properties": {"id": {"type": "string"}, "edges": {"type": "array", "items": {"type": "string"}},
+                     "nodes": {"type": "array", "items": {"type": "string"}}}}},
+    "sacred_points": {"type": "array", "items": {"type": "string"},
+                      "description": "Node IDs or KB place IDs of sacred sites on the route"}
+  },
+  "$defs": {
+    "weather": {"type": "object", "properties": {
+      "temp_c": {"type": "number"}, "gust_m_s": {"type": "number", "minimum": 0},
+      "rain_72h_mm": {"type": "number", "minimum": 0}}}
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "safetrip/place.schema.json",
+  "title": "KB place (one line of kb/places.jsonl)",
+  "type": "object",
+  "required": ["id", "names", "coordinates", "type", "source", "source_date", "fields"],
+  "properties": {
+    "id": {"type": "string"},
+    "names": {"type": "object", "description": "lang -> list of name variants",
+              "additionalProperties": {"type": "array", "items": {"type": "string"}}},
+    "node": {"type": "string", "description": "Graph node this place sits on (optional)"},
+    "coordinates": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2,
+                    "description": "GeoJSON order: [lon, lat]"},
+    "type": {"type": "string", "description": "e.g. sight, sacred, settlement, fuel, water, medical, emergency, waypoint"},
+    "synthetic": {"type": "boolean"},
+    "source": {"type": "string"},
+    "source_date": {"type": "string"},
+    "fields": {
+      "type": "object",
+      "description": "Named fact fields (description, rules, hours, phone, ...). Each maps lang -> text; 'translated' lists machine-translated languages",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {"ru": {"type": "string"}, "kk": {"type": "string"}, "en": {"type": "string"},
+                       "translated": {"type": "array", "items": {"enum": ["ru", "kk", "en"]}}}
+      }
+    }
+  }
+}

@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "safetrip"
+version = "0.1.0"
+description = "SafeTrip Mangystau offline risk engine, assistant and SOS composer (MVP skeleton)"
+requires-python = ">=3.11"
+dependencies = []          # standard library only
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "jsonschema>=4"]
+
+[project.scripts]
+safetrip = "safetrip.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["safetrip*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

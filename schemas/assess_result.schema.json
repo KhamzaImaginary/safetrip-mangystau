@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "safetrip/assess_result.schema.json",
+  "title": "One line of assess output",
+  "type": "object",
+  "required": ["trip_id", "risk", "segments", "factors", "mitigations", "summary_ru", "summary_kk", "summary_en"],
+  "properties": {
+    "trip_id": {"type": "string"},
+    "risk": {"enum": ["red", "yellow", "green", "insufficient_data"]},
+    "missing": {"type": "array", "items": {"type": "string"}, "description": "Only when risk = insufficient_data"},
+    "segments": {"type": "array", "items": {"type": "object", "required": ["id", "distance_km", "drive_min"],
+      "properties": {"id": {"type": "string"}, "distance_km": {"type": "number"}, "drive_min": {"type": "integer"}}}},
+    "factors": {"type": "array", "items": {"type": "object", "required": ["code", "segment", "day", "evidence"],
+      "properties": {
+        "code": {"enum": ["fuel_gap", "no_coverage_long", "sor_wet", "after_sunset", "heat_water", "single_vehicle_offroad",
+                          "vehicle_mismatch", "long_drive", "wind_dust", "cliff_camp", "permit_required", "sacred_site_rules"]},
+        "segment": {"type": "string", "description": "Edge, interval, point, camp, zone or 'day' ID"},
+        "day": {"type": "integer"},
+        "evidence": {"type": "object"}}}},
+    "mitigations": {"type": "array", "items": {"type": "object", "required": ["code"],
+      "properties": {"code": {"type": "string"}, "param": {"type": "string"}}}},
+    "summary_ru": {"type": "string"},
+    "summary_kk": {"type": "string"},
+    "summary_en": {"type": "string"}
+  }
+}

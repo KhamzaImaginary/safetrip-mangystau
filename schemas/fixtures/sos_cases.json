@@ -1,0 +1,89 @@
+{
+  "_note": "Shared SOS composer cases: core/tests (Python) and mobile/test (Dart) must both reproduce expected.",
+  "cases": [
+    {
+      "input": {
+        "lon": 51.17,
+        "lat": 43.65,
+        "approx": true,
+        "people": 2,
+        "vehicles": 1,
+        "drive": "4WD",
+        "water_left_l": 6,
+        "description": "Застряли в соре после дождя, машина не едет",
+        "return_by": "2026-11-28T18:00:00+05:00",
+        "trip_id": "T-001"
+      },
+      "expected": {
+        "status": "prepared",
+        "missing": [],
+        "text": "SOS ~43.650N 51.170E | 2ppl 1car 4WD | water 6L | zastryali v sore posle dozhdya, mashina ne edet | ret 28.11 18:00 | trip T-001",
+        "length": 128
+      }
+    },
+    {
+      "input": {
+        "lon": 51.170123,
+        "lat": 43.650456,
+        "approx": false,
+        "people": 4,
+        "vehicles": 2,
+        "drive": "awd",
+        "water_left_l": 12.5,
+        "description": "Car broke down near the canyon, all ok",
+        "return_by": null,
+        "trip_id": null
+      },
+      "expected": {
+        "status": "prepared",
+        "missing": [],
+        "text": "SOS 43.65046N 51.17012E | 4ppl 2car AWD | water 12.5L | car broke down near the canyon, all ok",
+        "length": 94
+      }
+    },
+    {
+      "input": {
+        "lon": 52.28,
+        "lat": 43.56,
+        "approx": true,
+        "people": 3,
+        "vehicles": 1,
+        "drive": "2WD",
+        "water_left_l": 2,
+        "description": "Жолда қалдық, су аз қалды. Жолда қалдық, су аз қалды. Жолда қалдық, су аз қалды. Жолда қалдық, су аз қалды. Жолда қалдық, су аз қалды. Жолда қалдық, су аз қалды. ",
+        "return_by": "2026-11-29T09:30:00+05:00",
+        "trip_id": "T-001"
+      },
+      "expected": {
+        "status": "prepared",
+        "missing": [],
+        "text": "SOS ~43.560N 52.280E | 3ppl 1car 2WD | water 2L | zholda qaldyq, su az qaldy. zholda qaldyq, su az qaldy. zholda qaldyq, su az qaldy. zholda.. | ret 29.11 09:30",
+        "length": 160
+      }
+    },
+    {
+      "input": {
+        "lon": null,
+        "lat": null,
+        "approx": true,
+        "people": 2,
+        "vehicles": 1,
+        "drive": "4WD",
+        "water_left_l": null,
+        "description": "",
+        "return_by": null,
+        "trip_id": null
+      },
+      "expected": {
+        "status": "needs_input",
+        "missing": [
+          "coordinates",
+          "water_left_l",
+          "description"
+        ],
+        "text": null,
+        "length": 0
+      }
+    }
+  ]
+}

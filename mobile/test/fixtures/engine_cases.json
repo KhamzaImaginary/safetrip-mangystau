@@ -1,0 +1,5425 @@
+{
+"datasets": [
+{
+"edges": [
+{
+"id": "AB",
+"from": "A",
+"to": "B",
+"length_km": 60.0,
+"surface": "asphalt",
+"offroad": false,
+"requires_4wd": false,
+"no_coverage": false,
+"sor": false,
+"open_terrain": false,
+"restricted": false,
+"zone": null,
+"coords": [
+[
+51.17,
+43.65
+],
+[
+51.91,
+43.6
+]
+],
+"name": "",
+"highway": ""
+},
+{
+"id": "BC",
+"from": "B",
+"to": "C",
+"length_km": 30.0,
+"surface": "dirt",
+"offroad": false,
+"requires_4wd": false,
+"no_coverage": false,
+"sor": false,
+"open_terrain": false,
+"restricted": false,
+"zone": null,
+"coords": [
+[
+51.91,
+43.6
+],
+[
+52.28,
+43.56
+]
+],
+"name": "",
+"highway": ""
+}
+],
+"places": [
+{
+"id": "A",
+"names": {
+"ru": [
+"Пункт A"
+],
+"kk": [
+"A нүктесі"
+],
+"en": [
+"Point A"
+]
+},
+"node": "A",
+"coordinates": [
+51.17,
+43.65
+],
+"type": "waypoint",
+"synthetic": true,
+"source": "Brief SafeTrip Mangystau, section 5.1 (T-001)",
+"source_date": "2026-11-28",
+"fields": {
+"description": {
+"ru": "Синтетическая стартовая точка учебного примера T-001. Не реальное место.",
+"kk": "T-001 оқу мысалының синтетикалық бастапқы нүктесі. Нақты орын емес.",
+"en": "Synthetic start point of training example T-001. Not a real place.",
+"translated": [
+"kk",
+"en"
+]
+}
+}
+},
+{
+"id": "B",
+"names": {
+"ru": [
+"Пункт B"
+],
+"kk": [
+"B нүктесі"
+],
+"en": [
+"Point B"
+]
+},
+"node": "B",
+"coordinates": [
+51.91,
+43.6
+],
+"type": "waypoint",
+"synthetic": true,
+"source": "Brief SafeTrip Mangystau, section 5.1 (T-001)",
+"source_date": "2026-11-28",
+"fields": {
+"description": {
+"ru": "Синтетическая промежуточная точка учебного примера T-001. Не реальное место.",
+"kk": "T-001 оқу мысалының синтетикалық аралық нүктесі. Нақты орын емес.",
+"en": "Synthetic intermediate point of training example T-001. Not a real place.",
+"translated": [
+"kk",
+"en"
+]
+}
+}
+},
+{
+"id": "C",
+"names": {
+"ru": [
+"Пункт C",
+"посёлок C"
+],
+"kk": [
+"C нүктесі",
+"C ауылы"
+],
+"en": [
+"Point C",
+"settlement C"
+]
+},
+"node": "C",
+"coordinates": [
+52.28,
+43.56
+],
+"type": "settlement",
+"synthetic": true,
+"source": "Brief SafeTrip Mangystau, section 5.1 (T-001)",
+"source_date": "2026-11-28",
+"fields": {
+"description": {
+"ru": "Синтетический посёлок C из учебного примера T-001, конечная точка маршрута. Не реальное место.",
+"kk": "T-001 оқу мысалындағы синтетикалық C ауылы, маршруттың соңғы нүктесі. Нақты орын емес.",
+"en": "Synthetic settlement C from training example T-001, the end point of the route. Not a real place.",
+"translated": [
+"kk",
+"en"
+]
+}
+}
+}
+],
+"mitigations": [
+{
+"code": "fuel_at_start",
+"factor": "fuel_gap",
+"param": "",
+"condition": "starts_at_trip_start and fixable_by_full_tank",
+"text": {
+"ru": "Пополните запас топлива до выезда.",
+"kk": "Жолға шығар алдында жанармай қорын толықтырыңыз.",
+"en": "Refuel before departure."
+}
+},
+{
+"code": "carry_extra_fuel",
+"factor": "fuel_gap",
+"param": "{shortfall_km}",
+"condition": "not fixable_by_full_tank",
+"text": {
+"ru": "Даже полного бака не хватит с запасом: возьмите канистры (ещё {param} км хода) или выберите маршрут с заправкой.",
+"kk": "Толық бак та жеткіліксіз: канистра алыңыз (тағы {param} км жүріс) немесе жанармай бекеті бар маршрутты таңдаңыз.",
+"en": "Even a full tank leaves no margin: carry canisters (another {param} km of range) or choose a route with a fuel stop."
+}
+},
+{
+"code": "leave_route_plan",
+"factor": "no_coverage_long",
+"param": "",
+"condition": "always",
+"text": {
+"ru": "Оставьте маршрут и контрольное время близким, возьмите спутниковый мессенджер.",
+"kk": "Маршрут пен бақылау уақытын жақындарыңызға қалдырыңыз, спутниктік байланыс құралын алыңыз.",
+"en": "Leave your route and control time with someone you trust and carry a satellite messenger."
+}
+},
+{
+"code": "avoid_wet_sor",
+"factor": "sor_wet",
+"param": "",
+"condition": "always",
+"text": {
+"ru": "Не езжайте через сор после дождя: выберите объезд или перенесите поездку.",
+"kk": "Жаңбырдан кейін сор арқылы жүрмеңіз: айналма жолды таңдаңыз немесе сапарды кейінге қалдырыңыз.",
+"en": "Do not cross the salt flat after rain: take a detour or postpone the trip."
+}
+},
+{
+"code": "depart_earlier",
+"factor": "after_sunset",
+"param": "{late_min}",
+"condition": "always",
+"text": {
+"ru": "Выезжайте раньше, чтобы прибыть до заката (не меньше чем на {param} мин).",
+"kk": "Күн батқанша жету үшін ертерек шығыңыз (кемінде {param} мин бұрын).",
+"en": "Leave earlier to arrive before sunset (at least {param} min earlier)."
+}
+},
+{
+"code": "carry_water",
+"factor": "heat_water",
+"param": "{need_l}",
+"condition": "always",
+"text": {
+"ru": "Возьмите ещё не менее {param} л воды (5 л на человека в сутки).",
+"kk": "Кемінде тағы {param} л су алыңыз (адам басына тәулігіне 5 л).",
+"en": "Bring at least {param} L more water (5 L per person per day)."
+}
+},
+{
+"code": "second_vehicle",
+"factor": "single_vehicle_offroad",
+"param": "",
+"condition": "always",
+"text": {
+"ru": "Едьте минимум двумя машинами по бездорожью без связи.",
+"kk": "Байланыс жоқ жолсыз жерлерде кемінде екі көлікпен жүріңіз.",
+"en": "Travel with at least two vehicles on off-road stretches without signal."
+}
+},
+{
+"code": "use_4wd",
+"factor": "vehicle_mismatch",
+"param": "",
+"condition": "always",
+"text": {
+"ru": "Для этого участка нужен полноприводный автомобиль.",
+"kk": "Бұл учаскеге толық жетекті көлік қажет.",
+"en": "This section requires a 4WD vehicle."
+}
+},
+{
+"code": "split_day",
+"factor": "long_drive",
+"param": "",
+"condition": "always",
+"text": {
+"ru": "Разбейте день: больше 8 часов за рулём опасно. Запланируйте ночёвку или смену водителя.",
+"kk": "Күнді бөліңіз: рульде 8 сағаттан артық отыру қауіпті. Түнеу немесе жүргізушіні ауыстыруды жоспарлаңыз.",
+"en": "Split the day: more than 8 hours of driving is risky. Plan an overnight stop or a driver change."
+}
+},
+{
+"code": "wait_out_wind",
+"factor": "wind_dust",
+"param": "",
+"condition": "always",
+"text": {
+"ru": "При сильном ветре на открытой местности переждите порывы, закройте окна, снизьте скорость.",
+"kk": "Ашық жерде қатты жел болса, екпінін күтіңіз, терезелерді жабыңыз, жылдамдықты азайтыңыз.",
+"en": "In strong wind on open terrain, wait out the gusts, close windows and slow down."
+}
+},
+{
+"code": "move_camp",
+"factor": "cliff_camp",
+"param": "{camp}",
+"condition": "always",
+"text": {
+"ru": "Перенесите стоянку дальше от обрыва — не ближе 30 м.",
+"kk": "Тұрақты жар жиегінен алысырақ көшіріңіз — 30 м-ден жақын емес.",
+"en": "Move the camp further from the cliff edge — at least 30 m away."
+}
+},
+{
+"code": "check_permit",
+"factor": "permit_required",
+"param": "{zone}",
+"condition": "always",
+"text": {
+"ru": "Проверьте требования к пропуску в зону до выезда.",
+"kk": "Жолға шықпас бұрын аймаққа рұқсат талаптарын тексеріңіз.",
+"en": "Check the zone's permit requirements before departure."
+}
+},
+{
+"code": "follow_site_rules",
+"factor": "sacred_site_rules",
+"param": "{place}",
+"condition": "always",
+"text": {
+"ru": "Соблюдайте правила посещения святыни (см. запись места).",
+"kk": "Киелі орынға бару ережелерін сақтаңыз (орын жазбасын қараңыз).",
+"en": "Follow the site's visiting rules (see the place record)."
+}
+}
+],
+"cliffs": []
+},
+{
+"edges": [
+{
+"id": "AB",
+"from": "A",
+"to": "B",
+"length_km": 60,
+"surface": "asphalt",
+"offroad": false,
+"requires_4wd": false,
+"no_coverage": false,
+"sor": false,
+"open_terrain": false,
+"restricted": false,
+"zone": null,
+"coords": [],
+"name": "",
+"highway": ""
+},
+{
+"id": "BC",
+"from": "B",
+"to": "C",
+"length_km": 30,
+"surface": "dirt",
+"offroad": false,
+"requires_4wd": false,
+"no_coverage": false,
+"sor": false,
+"open_terrain": false,
+"restricted": false,
+"zone": null,
+"coords": [],
+"name": "",
+"highway": ""
+}
+],
+"places": [],
+"mitigations": [
+{
+"code": "fuel_at_start",
+"factor": "fuel_gap",
+"param": "",
+"condition": "starts_at_trip_start and fixable_by_full_tank",
+"text": {
+"ru": "Пополните запас топлива до выезда.",
+"kk": "Жолға шығар алдында жанармай қорын толықтырыңыз.",
+"en": "Refuel before departure."
+}
+},
+{
+"code": "carry_extra_fuel",
+"factor": "fuel_gap",
+"param": "{shortfall_km}",
+"condition": "not fixable_by_full_tank",
+"text": {
+"ru": "Даже полного бака не хватит с запасом: возьмите канистры (ещё {param} км хода) или выберите маршрут с заправкой.",
+"kk": "Толық бак та жеткіліксіз: канистра алыңыз (тағы {param} км жүріс) немесе жанармай бекеті бар маршрутты таңдаңыз.",
+"en": "Even a full tank leaves no margin: carry canisters (another {param} km of range) or choose a route with a fuel stop."
+}
+},
+{
+"code": "leave_route_plan",
+"factor": "no_coverage_long",
+"param": "",
+"condition": "always",
+"text": {
+"ru": "Оставьте маршрут и контрольное время близким, возьмите спутниковый мессенджер.",
+"kk": "Маршрут пен бақылау уақытын жақындарыңызға қалдырыңыз, спутниктік байланыс құралын алыңыз.",
+"en": "Leave your route and control time with someone you trust and carry a satellite messenger."
+}
+},
+{
+"code": "avoid_wet_sor",
+"factor": "sor_wet",
+"param": "",
+"condition": "always",
+"text": {
+"ru": "Не езжайте через сор после дождя: выберите объезд или перенесите поездку.",
+"kk": "Жаңбырдан кейін сор арқылы жүрмеңіз: айналма жолды таңдаңыз немесе сапарды кейінге қалдырыңыз.",
+"en": "Do not cross the salt flat after rain: take a detour or postpone the trip."
+}
+},
+{
+"code": "depart_earlier",
+"factor": "after_sunset",
+"param": "{late_min}",
+"condition": "always",
+"text": {
+"ru": "Выезжайте раньше, чтобы прибыть до заката (не меньше чем на {param} мин).",
+"kk": "Күн батқанша жету үшін ертерек шығыңыз (кемінде {param} мин бұрын).",
+"en": "Leave earlier to arrive before sunset (at least {param} min earlier)."
+}
+},
+{
+"code": "carry_water",
+"factor": "heat_water",
+"param": "{need_l}",
+"condition": "always",
+"text": {
+"ru": "Возьмите ещё не менее {param} л воды (5 л на человека в сутки).",
+"kk": "Кемінде тағы {param} л су алыңыз (адам басына тәулігіне 5 л).",
+"en": "Bring at least {param} L more water (5 L per person per day)."
+}
+},
+{
+"code": "second_vehicle",
+"factor": "single_vehicle_offroad",
+"param": "",
+"condition": "always",
+"text": {
+"ru": "Едьте минимум двумя машинами по бездорожью без связи.",
+"kk": "Байланыс жоқ жолсыз жерлерде кемінде екі көлікпен жүріңіз.",
+"en": "Travel with at least two vehicles on off-road stretches without signal."
+}
+},
+{
+"code": "use_4wd",
+"factor": "vehicle_mismatch",
+"param": "",
+"condition": "always",
+"text": {
+"ru": "Для этого участка нужен полноприводный автомобиль.",
+"kk": "Бұл учаскеге толық жетекті көлік қажет.",
+"en": "This section requires a 4WD vehicle."
+}
+},
+{
+"code": "split_day",
+"factor": "long_drive",
+"param": "",
+"condition": "always",
+"text": {
+"ru": "Разбейте день: больше 8 часов за рулём опасно. Запланируйте ночёвку или смену водителя.",
+"kk": "Күнді бөліңіз: рульде 8 сағаттан артық отыру қауіпті. Түнеу немесе жүргізушіні ауыстыруды жоспарлаңыз.",
+"en": "Split the day: more than 8 hours of driving is risky. Plan an overnight stop or a driver change."
+}
+},
+{
+"code": "wait_out_wind",
+"factor": "wind_dust",
+"param": "",
+"condition": "always",
+"text": {
+"ru": "При сильном ветре на открытой местности переждите порывы, закройте окна, снизьте скорость.",
+"kk": "Ашық жерде қатты жел болса, екпінін күтіңіз, терезелерді жабыңыз, жылдамдықты азайтыңыз.",
+"en": "In strong wind on open terrain, wait out the gusts, close windows and slow down."
+}
+},
+{
+"code": "move_camp",
+"factor": "cliff_camp",
+"param": "{camp}",
+"condition": "always",
+"text": {
+"ru": "Перенесите стоянку дальше от обрыва — не ближе 30 м.",
+"kk": "Тұрақты жар жиегінен алысырақ көшіріңіз — 30 м-ден жақын емес.",
+"en": "Move the camp further from the cliff edge — at least 30 m away."
+}
+},
+{
+"code": "check_permit",
+"factor": "permit_required",
+"param": "{zone}",
+"condition": "always",
+"text": {
+"ru": "Проверьте требования к пропуску в зону до выезда.",
+"kk": "Жолға шықпас бұрын аймаққа рұқсат талаптарын тексеріңіз.",
+"en": "Check the zone's permit requirements before departure."
+}
+},
+{
+"code": "follow_site_rules",
+"factor": "sacred_site_rules",
+"param": "{place}",
+"condition": "always",
+"text": {
+"ru": "Соблюдайте правила посещения святыни (см. запись места).",
+"kk": "Киелі орынға бару ережелерін сақтаңыз (орын жазбасын қараңыз).",
+"en": "Follow the site's visiting rules (see the place record)."
+}
+}
+],
+"cliffs": []
+},
+{
+"edges": [
+{
+"id": "S",
+"from": "A",
+"to": "B",
+"length_km": 30,
+"surface": "dirt",
+"offroad": false,
+"requires_4wd": false,
+"no_coverage": false,
+"sor": true,
+"open_terrain": false,
+"restricted": false,
+"zone": null,
+"coords": [],
+"name": "",
+"highway": ""
+}
+],
+"places": [],
+"mitigations": [
+{
+"code": "fuel_at_start",
+"factor": "fuel_gap",
+"param": "",
+"condition": "starts_at_trip_start and fixable_by_full_tank",
+"text": {
+"ru": "Пополните запас топлива до выезда.",
+"kk": "Жолға шығар алдында жанармай қорын толықтырыңыз.",
+"en": "Refuel before departure."
+}
+},
+{
+"code": "carry_extra_fuel",
+"factor": "fuel_gap",
+"param": "{shortfall_km}",
+"condition": "not fixable_by_full_tank",
+"text": {
+"ru": "Даже полного бака не хватит с запасом: возьмите канистры (ещё {param} км хода) или выберите маршрут с заправкой.",
+"kk": "Толық бак та жеткіліксіз: канистра алыңыз (тағы {param} км жүріс) немесе жанармай бекеті бар маршрутты таңдаңыз.",
+"en": "Even a full tank leaves no margin: carry canisters (another {param} km of range) or choose a route with a fuel stop."
+}
+},
+{
+"code": "leave_route_plan",
+"factor": "no_coverage_long",
+"param": "",
+"condition": "always",
+"text": {
+"ru": "Оставьте маршрут и контрольное время близким, возьмите спутниковый мессенджер.",
+"kk": "Маршрут пен бақылау уақытын жақындарыңызға қалдырыңыз, спутниктік байланыс құралын алыңыз.",
+"en": "Leave your route and control time with someone you trust and carry a satellite messenger."
+}
+},
+{
+"code": "avoid_wet_sor",
+"factor": "sor_wet",
+"param": "",
+"condition": "always",
+"text": {
+"ru": "Не езжайте через сор после дождя: выберите объезд или перенесите поездку.",
+"kk": "Жаңбырдан кейін сор арқылы жүрмеңіз: айналма жолды таңдаңыз немесе сапарды кейінге қалдырыңыз.",
+"en": "Do not cross the salt flat after rain: take a detour or postpone the trip."
+}
+},
+{
+"code": "depart_earlier",
+"factor": "after_sunset",
+"param": "{late_min}",
+"condition": "always",
+"text": {
+"ru": "Выезжайте раньше, чтобы прибыть до заката (не меньше чем на {param} мин).",
+"kk": "Күн батқанша жету үшін ертерек шығыңыз (кемінде {param} мин бұрын).",
+"en": "Leave earlier to arrive before sunset (at least {param} min earlier)."
+}
+},
+{
+"code": "carry_water",
+"factor": "heat_water",
+"param": "{need_l}",
+"condition": "always",
+"text": {
+"ru": "Возьмите ещё не менее {param} л воды (5 л на человека в сутки).",
+"kk": "Кемінде тағы {param} л су алыңыз (адам басына тәулігіне 5 л).",
+"en": "Bring at least {param} L more water (5 L per person per day)."
+}
+},
+{
+"code": "second_vehicle",
+"factor": "single_vehicle_offroad",
+"param": "",
+"condition": "always",
+"text": {
+"ru": "Едьте минимум двумя машинами по бездорожью без связи.",
+"kk": "Байланыс жоқ жолсыз жерлерде кемінде екі көлікпен жүріңіз.",
+"en": "Travel with at least two vehicles on off-road stretches without signal."
+}
+},
+{
+"code": "use_4wd",
+"factor": "vehicle_mismatch",
+"param": "",
+"condition": "always",
+"text": {
+"ru": "Для этого участка нужен полноприводный автомобиль.",
+"kk": "Бұл учаскеге толық жетекті көлік қажет.",
+"en": "This section requires a 4WD vehicle."
+}
+},
+{
+"code": "split_day",
+"factor": "long_drive",
+"param": "",
+"condition": "always",
+"text": {
+"ru": "Разбейте день: больше 8 часов за рулём опасно. Запланируйте ночёвку или смену водителя.",
+"kk": "Күнді бөліңіз: рульде 8 сағаттан артық отыру қауіпті. Түнеу немесе жүргізушіні ауыстыруды жоспарлаңыз.",
+"en": "Split the day: more than 8 hours of driving is risky. Plan an overnight stop or a driver change."
+}
+},
+{
+"code": "wait_out_wind",
+"factor": "wind_dust",
+"param": "",
+"condition": "always",
+"text": {
+"ru": "При сильном ветре на открытой местности переждите порывы, закройте окна, снизьте скорость.",
+"kk": "Ашық жерде қатты жел болса, екпінін күтіңіз, терезелерді жабыңыз, жылдамдықты азайтыңыз.",
+"en": "In strong wind on open terrain, wait out the gusts, close windows and slow down."
+}
+},
+{
+"code": "move_camp",
+"factor": "cliff_camp",
+"param": "{camp}",
+"condition": "always",
+"text": {
+"ru": "Перенесите стоянку дальше от обрыва — не ближе 30 м.",
+"kk": "Тұрақты жар жиегінен алысырақ көшіріңіз — 30 м-ден жақын емес.",
+"en": "Move the camp further from the cliff edge — at least 30 m away."
+}
+},
+{
+"code": "check_permit",
+"factor": "permit_required",
+"param": "{zone}",
+"condition": "always",
+"text": {
+"ru": "Проверьте требования к пропуску в зону до выезда.",
+"kk": "Жолға шықпас бұрын аймаққа рұқсат талаптарын тексеріңіз.",
+"en": "Check the zone's permit requirements before departure."
+}
+},
+{
+"code": "follow_site_rules",
+"factor": "sacred_site_rules",
+"param": "{place}",
+"condition": "always",
+"text": {
+"ru": "Соблюдайте правила посещения святыни (см. запись места).",
+"kk": "Киелі орынға бару ережелерін сақтаңыз (орын жазбасын қараңыз).",
+"en": "Follow the site's visiting rules (see the place record)."
+}
+}
+],
+"cliffs": []
+},
+{
+"edges": [
+{
+"id": "X",
+"from": "A",
+"to": "B",
+"length_km": 120,
+"surface": "offroad",
+"offroad": true,
+"requires_4wd": false,
+"no_coverage": true,
+"sor": false,
+"open_terrain": false,
+"restricted": false,
+"zone": null,
+"coords": [],
+"name": "",
+"highway": ""
+}
+],
+"places": [],
+"mitigations": [
+{
+"code": "fuel_at_start",
+"factor": "fuel_gap",
+"param": "",
+"condition": "starts_at_trip_start and fixable_by_full_tank",
+"text": {
+"ru": "Пополните запас топлива до выезда.",
+"kk": "Жолға шығар алдында жанармай қорын толықтырыңыз.",
+"en": "Refuel before departure."
+}
+},
+{
+"code": "carry_extra_fuel",
+"factor": "fuel_gap",
+"param": "{shortfall_km}",
+"condition": "not fixable_by_full_tank",
+"text": {
+"ru": "Даже полного бака не хватит с запасом: возьмите канистры (ещё {param} км хода) или выберите маршрут с заправкой.",
+"kk": "Толық бак та жеткіліксіз: канистра алыңыз (тағы {param} км жүріс) немесе жанармай бекеті бар маршрутты таңдаңыз.",
+"en": "Even a full tank leaves no margin: carry canisters (another {param} km of range) or choose a route with a fuel stop."
+}
+},
+{
+"code": "leave_route_plan",
+"factor": "no_coverage_long",
+"param": "",
+"condition": "always",
+"text": {
+"ru": "Оставьте маршрут и контрольное время близким, возьмите спутниковый мессенджер.",
+"kk": "Маршрут пен бақылау уақытын жақындарыңызға қалдырыңыз, спутниктік байланыс құралын алыңыз.",
+"en": "Leave your route and control time with someone you trust and carry a satellite messenger."
+}
+},
+{
+"code": "avoid_wet_sor",
+"factor": "sor_wet",
+"param": "",
+"condition": "always",
+"text": {
+"ru": "Не езжайте через сор после дождя: выберите объезд или перенесите поездку.",
+"kk": "Жаңбырдан кейін сор арқылы жүрмеңіз: айналма жолды таңдаңыз немесе сапарды кейінге қалдырыңыз.",
+"en": "Do not cross the salt flat after rain: take a detour or postpone the trip."
+}
+},
+{
+"code": "depart_earlier",
+"factor": "after_sunset",
+"param": "{late_min}",
+"condition": "always",
+"text": {
+"ru": "Выезжайте раньше, чтобы прибыть до заката (не меньше чем на {param} мин).",
+"kk": "Күн батқанша жету үшін ертерек шығыңыз (кемінде {param} мин бұрын).",
+"en": "Leave earlier to arrive before sunset (at least {param} min earlier)."
+}
+},
+{
+"code": "carry_water",
+"factor": "heat_water",
+"param": "{need_l}",
+"condition": "always",
+"text": {
+"ru": "Возьмите ещё не менее {param} л воды (5 л на человека в сутки).",
+"kk": "Кемінде тағы {param} л су алыңыз (адам басына тәулігіне 5 л).",
+"en": "Bring at least {param} L more water (5 L per person per day)."
+}
+},
+{
+"code": "second_vehicle",
+"factor": "single_vehicle_offroad",
+"param": "",
+"condition": "always",
+"text": {
+"ru": "Едьте минимум двумя машинами по бездорожью без связи.",
+"kk": "Байланыс жоқ жолсыз жерлерде кемінде екі көлікпен жүріңіз.",
+"en": "Travel with at least two vehicles on off-road stretches without signal."
+}
+},
+{
+"code": "use_4wd",
+"factor": "vehicle_mismatch",
+"param": "",
+"condition": "always",
+"text": {
+"ru": "Для этого участка нужен полноприводный автомобиль.",
+"kk": "Бұл учаскеге толық жетекті көлік қажет.",
+"en": "This section requires a 4WD vehicle."
+}
+},
+{
+"code": "split_day",
+"factor": "long_drive",
+"param": "",
+"condition": "always",
+"text": {
+"ru": "Разбейте день: больше 8 часов за рулём опасно. Запланируйте ночёвку или смену водителя.",
+"kk": "Күнді бөліңіз: рульде 8 сағаттан артық отыру қауіпті. Түнеу немесе жүргізушіні ауыстыруды жоспарлаңыз.",
+"en": "Split the day: more than 8 hours of driving is risky. Plan an overnight stop or a driver change."
+}
+},
+{
+"code": "wait_out_wind",
+"factor": "wind_dust",
+"param": "",
+"condition": "always",
+"text": {
+"ru": "При сильном ветре на открытой местности переждите порывы, закройте окна, снизьте скорость.",
+"kk": "Ашық жерде қатты жел болса, екпінін күтіңіз, терезелерді жабыңыз, жылдамдықты азайтыңыз.",
+"en": "In strong wind on open terrain, wait out the gusts, close windows and slow down."
+}
+},
+{
+"code": "move_camp",
+"factor": "cliff_camp",
+"param": "{camp}",
+"condition": "always",
+"text": {
+"ru": "Перенесите стоянку дальше от обрыва — не ближе 30 м.",
+"kk": "Тұрақты жар жиегінен алысырақ көшіріңіз — 30 м-ден жақын емес.",
+"en": "Move the camp further from the cliff edge — at least 30 m away."
+}
+},
+{
+"code": "check_permit",
+"factor": "permit_required",
+"param": "{zone}",
+"condition": "always",
+"text": {
+"ru": "Проверьте требования к пропуску в зону до выезда.",
+"kk": "Жолға шықпас бұрын аймаққа рұқсат талаптарын тексеріңіз.",
+"en": "Check the zone's permit requirements before departure."
+}
+},
+{
+"code": "follow_site_rules",
+"factor": "sacred_site_rules",
+"param": "{place}",
+"condition": "always",
+"text": {
+"ru": "Соблюдайте правила посещения святыни (см. запись места).",
+"kk": "Киелі орынға бару ережелерін сақтаңыз (орын жазбасын қараңыз).",
+"en": "Follow the site's visiting rules (see the place record)."
+}
+}
+],
+"cliffs": []
+},
+{
+"edges": [
+{
+"id": "AB",
+"from": "A",
+"to": "B",
+"length_km": 60,
+"surface": "asphalt",
+"offroad": false,
+"requires_4wd": false,
+"no_coverage": false,
+"sor": false,
+"open_terrain": false,
+"restricted": false,
+"zone": null,
+"coords": [],
+"name": "",
+"highway": ""
+},
+{
+"id": "BC",
+"from": "B",
+"to": "C",
+"length_km": 30,
+"surface": "dirt",
+"offroad": false,
+"requires_4wd": false,
+"no_coverage": false,
+"sor": false,
+"open_terrain": false,
+"restricted": false,
+"zone": null,
+"coords": [],
+"name": "",
+"highway": ""
+}
+],
+"places": [
+{
+"id": "S1",
+"names": {
+"ru": [
+"Святыня S1"
+],
+"kk": [
+"S1 киелі орны"
+],
+"en": [
+"Sacred site S1"
+]
+},
+"node": "C",
+"coordinates": [
+52.28,
+43.56
+],
+"type": "sacred",
+"synthetic": true,
+"source": "test",
+"source_date": "2026-11-28",
+"fields": {
+"rules": {
+"ru": "Тестовое правило: соблюдайте тишину.",
+"kk": "Сынақ ережесі: тыныштық сақтаңыз.",
+"en": "Test rule: keep quiet."
+}
+}
+}
+],
+"mitigations": [
+{
+"code": "fuel_at_start",
+"factor": "fuel_gap",
+"param": "",
+"condition": "starts_at_trip_start and fixable_by_full_tank",
+"text": {
+"ru": "Пополните запас топлива до выезда.",
+"kk": "Жолға шығар алдында жанармай қорын толықтырыңыз.",
+"en": "Refuel before departure."
+}
+},
+{
+"code": "carry_extra_fuel",
+"factor": "fuel_gap",
+"param": "{shortfall_km}",
+"condition": "not fixable_by_full_tank",
+"text": {
+"ru": "Даже полного бака не хватит с запасом: возьмите канистры (ещё {param} км хода) или выберите маршрут с заправкой.",
+"kk": "Толық бак та жеткіліксіз: канистра алыңыз (тағы {param} км жүріс) немесе жанармай бекеті бар маршрутты таңдаңыз.",
+"en": "Even a full tank leaves no margin: carry canisters (another {param} km of range) or choose a route with a fuel stop."
+}
+},
+{
+"code": "leave_route_plan",
+"factor": "no_coverage_long",
+"param": "",
+"condition": "always",
+"text": {
+"ru": "Оставьте маршрут и контрольное время близким, возьмите спутниковый мессенджер.",
+"kk": "Маршрут пен бақылау уақытын жақындарыңызға қалдырыңыз, спутниктік байланыс құралын алыңыз.",
+"en": "Leave your route and control time with someone you trust and carry a satellite messenger."
+}
+},
+{
+"code": "avoid_wet_sor",
+"factor": "sor_wet",
+"param": "",
+"condition": "always",
+"text": {
+"ru": "Не езжайте через сор после дождя: выберите объезд или перенесите поездку.",
+"kk": "Жаңбырдан кейін сор арқылы жүрмеңіз: айналма жолды таңдаңыз немесе сапарды кейінге қалдырыңыз.",
+"en": "Do not cross the salt flat after rain: take a detour or postpone the trip."
+}
+},
+{
+"code": "depart_earlier",
+"factor": "after_sunset",
+"param": "{late_min}",
+"condition": "always",
+"text": {
+"ru": "Выезжайте раньше, чтобы прибыть до заката (не меньше чем на {param} мин).",
+"kk": "Күн батқанша жету үшін ертерек шығыңыз (кемінде {param} мин бұрын).",
+"en": "Leave earlier to arrive before sunset (at least {param} min earlier)."
+}
+},
+{
+"code": "carry_water",
+"factor": "heat_water",
+"param": "{need_l}",
+"condition": "always",
+"text": {
+"ru": "Возьмите ещё не менее {param} л воды (5 л на человека в сутки).",
+"kk": "Кемінде тағы {param} л су алыңыз (адам басына тәулігіне 5 л).",
+"en": "Bring at least {param} L more water (5 L per person per day)."
+}
+},
+{
+"code": "second_vehicle",
+"factor": "single_vehicle_offroad",
+"param": "",
+"condition": "always",
+"text": {
+"ru": "Едьте минимум двумя машинами по бездорожью без связи.",
+"kk": "Байланыс жоқ жолсыз жерлерде кемінде екі көлікпен жүріңіз.",
+"en": "Travel with at least two vehicles on off-road stretches without signal."
+}
+},
+{
+"code": "use_4wd",
+"factor": "vehicle_mismatch",
+"param": "",
+"condition": "always",
+"text": {
+"ru": "Для этого участка нужен полноприводный автомобиль.",
+"kk": "Бұл учаскеге толық жетекті көлік қажет.",
+"en": "This section requires a 4WD vehicle."
+}
+},
+{
+"code": "split_day",
+"factor": "long_drive",
+"param": "",
+"condition": "always",
+"text": {
+"ru": "Разбейте день: больше 8 часов за рулём опасно. Запланируйте ночёвку или смену водителя.",
+"kk": "Күнді бөліңіз: рульде 8 сағаттан артық отыру қауіпті. Түнеу немесе жүргізушіні ауыстыруды жоспарлаңыз.",
+"en": "Split the day: more than 8 hours of driving is risky. Plan an overnight stop or a driver change."
+}
+},
+{
+"code": "wait_out_wind",
+"factor": "wind_dust",
+"param": "",
+"condition": "always",
+"text": {
+"ru": "При сильном ветре на открытой местности переждите порывы, закройте окна, снизьте скорость.",
+"kk": "Ашық жерде қатты жел болса, екпінін күтіңіз, терезелерді жабыңыз, жылдамдықты азайтыңыз.",
+"en": "In strong wind on open terrain, wait out the gusts, close windows and slow down."
+}
+},
+{
+"code": "move_camp",
+"factor": "cliff_camp",
+"param": "{camp}",
+"condition": "always",
+"text": {
+"ru": "Перенесите стоянку дальше от обрыва — не ближе 30 м.",
+"kk": "Тұрақты жар жиегінен алысырақ көшіріңіз — 30 м-ден жақын емес.",
+"en": "Move the camp further from the cliff edge — at least 30 m away."
+}
+},
+{
+"code": "check_permit",
+"factor": "permit_required",
+"param": "{zone}",
+"condition": "always",
+"text": {
+"ru": "Проверьте требования к пропуску в зону до выезда.",
+"kk": "Жолға шықпас бұрын аймаққа рұқсат талаптарын тексеріңіз.",
+"en": "Check the zone's permit requirements before departure."
+}
+},
+{
+"code": "follow_site_rules",
+"factor": "sacred_site_rules",
+"param": "{place}",
+"condition": "always",
+"text": {
+"ru": "Соблюдайте правила посещения святыни (см. запись места).",
+"kk": "Киелі орынға бару ережелерін сақтаңыз (орын жазбасын қараңыз).",
+"en": "Follow the site's visiting rules (see the place record)."
+}
+}
+],
+"cliffs": []
+},
+{
+"edges": [
+{
+"id": "AB",
+"from": "A",
+"to": "B",
+"length_km": 150,
+"surface": "asphalt",
+"offroad": false,
+"requires_4wd": false,
+"no_coverage": false,
+"sor": false,
+"open_terrain": false,
+"restricted": false,
+"zone": null,
+"coords": [],
+"name": "",
+"highway": ""
+},
+{
+"id": "BC",
+"from": "B",
+"to": "C",
+"length_km": 150,
+"surface": "asphalt",
+"offroad": false,
+"requires_4wd": false,
+"no_coverage": false,
+"sor": false,
+"open_terrain": false,
+"restricted": false,
+"zone": null,
+"coords": [],
+"name": "",
+"highway": ""
+}
+],
+"places": [],
+"mitigations": [
+{
+"code": "fuel_at_start",
+"factor": "fuel_gap",
+"param": "",
+"condition": "starts_at_trip_start and fixable_by_full_tank",
+"text": {
+"ru": "Пополните запас топлива до выезда.",
+"kk": "Жолға шығар алдында жанармай қорын толықтырыңыз.",
+"en": "Refuel before departure."
+}
+},
+{
+"code": "carry_extra_fuel",
+"factor": "fuel_gap",
+"param": "{shortfall_km}",
+"condition": "not fixable_by_full_tank",
+"text": {
+"ru": "Даже полного бака не хватит с запасом: возьмите канистры (ещё {param} км хода) или выберите маршрут с заправкой.",
+"kk": "Толық бак та жеткіліксіз: канистра алыңыз (тағы {param} км жүріс) немесе жанармай бекеті бар маршрутты таңдаңыз.",
+"en": "Even a full tank leaves no margin: carry canisters (another {param} km of range) or choose a route with a fuel stop."
+}
+},
+{
+"code": "leave_route_plan",
+"factor": "no_coverage_long",
+"param": "",
+"condition": "always",
+"text": {
+"ru": "Оставьте маршрут и контрольное время близким, возьмите спутниковый мессенджер.",
+"kk": "Маршрут пен бақылау уақытын жақындарыңызға қалдырыңыз, спутниктік байланыс құралын алыңыз.",
+"en": "Leave your route and control time with someone you trust and carry a satellite messenger."
+}
+},
+{
+"code": "avoid_wet_sor",
+"factor": "sor_wet",
+"param": "",
+"condition": "always",
+"text": {
+"ru": "Не езжайте через сор после дождя: выберите объезд или перенесите поездку.",
+"kk": "Жаңбырдан кейін сор арқылы жүрмеңіз: айналма жолды таңдаңыз немесе сапарды кейінге қалдырыңыз.",
+"en": "Do not cross the salt flat after rain: take a detour or postpone the trip."
+}
+},
+{
+"code": "depart_earlier",
+"factor": "after_sunset",
+"param": "{late_min}",
+"condition": "always",
+"text": {
+"ru": "Выезжайте раньше, чтобы прибыть до заката (не меньше чем на {param} мин).",
+"kk": "Күн батқанша жету үшін ертерек шығыңыз (кемінде {param} мин бұрын).",
+"en": "Leave earlier to arrive before sunset (at least {param} min earlier)."
+}
+},
+{
+"code": "carry_water",
+"factor": "heat_water",
+"param": "{need_l}",
+"condition": "always",
+"text": {
+"ru": "Возьмите ещё не менее {param} л воды (5 л на человека в сутки).",
+"kk": "Кемінде тағы {param} л су алыңыз (адам басына тәулігіне 5 л).",
+"en": "Bring at least {param} L more water (5 L per person per day)."
+}
+},
+{
+"code": "second_vehicle",
+"factor": "single_vehicle_offroad",
+"param": "",
+"condition": "always",
+"text": {
+"ru": "Едьте минимум двумя машинами по бездорожью без связи.",
+"kk": "Байланыс жоқ жолсыз жерлерде кемінде екі көлікпен жүріңіз.",
+"en": "Travel with at least two vehicles on off-road stretches without signal."
+}
+},
+{
+"code": "use_4wd",
+"factor": "vehicle_mismatch",
+"param": "",
+"condition": "always",
+"text": {
+"ru": "Для этого участка нужен полноприводный автомобиль.",
+"kk": "Бұл учаскеге толық жетекті көлік қажет.",
+"en": "This section requires a 4WD vehicle."
+}
+},
+{
+"code": "split_day",
+"factor": "long_drive",
+"param": "",
+"condition": "always",
+"text": {
+"ru": "Разбейте день: больше 8 часов за рулём опасно. Запланируйте ночёвку или смену водителя.",
+"kk": "Күнді бөліңіз: рульде 8 сағаттан артық отыру қауіпті. Түнеу немесе жүргізушіні ауыстыруды жоспарлаңыз.",
+"en": "Split the day: more than 8 hours of driving is risky. Plan an overnight stop or a driver change."
+}
+},
+{
+"code": "wait_out_wind",
+"factor": "wind_dust",
+"param": "",
+"condition": "always",
+"text": {
+"ru": "При сильном ветре на открытой местности переждите порывы, закройте окна, снизьте скорость.",
+"kk": "Ашық жерде қатты жел болса, екпінін күтіңіз, терезелерді жабыңыз, жылдамдықты азайтыңыз.",
+"en": "In strong wind on open terrain, wait out the gusts, close windows and slow down."
+}
+},
+{
+"code": "move_camp",
+"factor": "cliff_camp",
+"param": "{camp}",
+"condition": "always",
+"text": {
+"ru": "Перенесите стоянку дальше от обрыва — не ближе 30 м.",
+"kk": "Тұрақты жар жиегінен алысырақ көшіріңіз — 30 м-ден жақын емес.",
+"en": "Move the camp further from the cliff edge — at least 30 m away."
+}
+},
+{
+"code": "check_permit",
+"factor": "permit_required",
+"param": "{zone}",
+"condition": "always",
+"text": {
+"ru": "Проверьте требования к пропуску в зону до выезда.",
+"kk": "Жолға шықпас бұрын аймаққа рұқсат талаптарын тексеріңіз.",
+"en": "Check the zone's permit requirements before departure."
+}
+},
+{
+"code": "follow_site_rules",
+"factor": "sacred_site_rules",
+"param": "{place}",
+"condition": "always",
+"text": {
+"ru": "Соблюдайте правила посещения святыни (см. запись места).",
+"kk": "Киелі орынға бару ережелерін сақтаңыз (орын жазбасын қараңыз).",
+"en": "Follow the site's visiting rules (see the place record)."
+}
+}
+],
+"cliffs": []
+},
+{
+"edges": [
+{
+"id": "e1",
+"from": "A",
+"to": "B",
+"length_km": 60,
+"surface": "asphalt",
+"offroad": false,
+"requires_4wd": false,
+"no_coverage": true,
+"sor": false,
+"open_terrain": false,
+"restricted": false,
+"zone": null,
+"coords": [],
+"name": "",
+"highway": ""
+},
+{
+"id": "e2",
+"from": "B",
+"to": "C",
+"length_km": 50,
+"surface": "asphalt",
+"offroad": false,
+"requires_4wd": false,
+"no_coverage": true,
+"sor": false,
+"open_terrain": false,
+"restricted": false,
+"zone": null,
+"coords": [],
+"name": "",
+"highway": ""
+}
+],
+"places": [],
+"mitigations": [
+{
+"code": "fuel_at_start",
+"factor": "fuel_gap",
+"param": "",
+"condition": "starts_at_trip_start and fixable_by_full_tank",
+"text": {
+"ru": "Пополните запас топлива до выезда.",
+"kk": "Жолға шығар алдында жанармай қорын толықтырыңыз.",
+"en": "Refuel before departure."
+}
+},
+{
+"code": "carry_extra_fuel",
+"factor": "fuel_gap",
+"param": "{shortfall_km}",
+"condition": "not fixable_by_full_tank",
+"text": {
+"ru": "Даже полного бака не хватит с запасом: возьмите канистры (ещё {param} км хода) или выберите маршрут с заправкой.",
+"kk": "Толық бак та жеткіліксіз: канистра алыңыз (тағы {param} км жүріс) немесе жанармай бекеті бар маршрутты таңдаңыз.",
+"en": "Even a full tank leaves no margin: carry canisters (another {param} km of range) or choose a route with a fuel stop."
+}
+},
+{
+"code": "leave_route_plan",
+"factor": "no_coverage_long",
+"param": "",
+"condition": "always",
+"text": {
+"ru": "Оставьте маршрут и контрольное время близким, возьмите спутниковый мессенджер.",
+"kk": "Маршрут пен бақылау уақытын жақындарыңызға қалдырыңыз, спутниктік байланыс құралын алыңыз.",
+"en": "Leave your route and control time with someone you trust and carry a satellite messenger."
+}
+},
+{
+"code": "avoid_wet_sor",
+"factor": "sor_wet",
+"param": "",
+"condition": "always",
+"text": {
+"ru": "Не езжайте через сор после дождя: выберите объезд или перенесите поездку.",
+"kk": "Жаңбырдан кейін сор арқылы жүрмеңіз: айналма жолды таңдаңыз немесе сапарды кейінге қалдырыңыз.",
+"en": "Do not cross the salt flat after rain: take a detour or postpone the trip."
+}
+},
+{
+"code": "depart_earlier",
+"factor": "after_sunset",
+"param": "{late_min}",
+"condition": "always",
+"text": {
+"ru": "Выезжайте раньше, чтобы прибыть до заката (не меньше чем на {param} мин).",
+"kk": "Күн батқанша жету үшін ертерек шығыңыз (кемінде {param} мин бұрын).",
+"en": "Leave earlier to arrive before sunset (at least {param} min earlier)."
+}
+},
+{
+"code": "carry_water",
+"factor": "heat_water",
+"param": "{need_l}",
+"condition": "always",
+"text": {
+"ru": "Возьмите ещё не менее {param} л воды (5 л на человека в сутки).",
+"kk": "Кемінде тағы {param} л су алыңыз (адам басына тәулігіне 5 л).",
+"en": "Bring at least {param} L more water (5 L per person per day)."
+}
+},
+{
+"code": "second_vehicle",
+"factor": "single_vehicle_offroad",
+"param": "",
+"condition": "always",
+"text": {
+"ru": "Едьте минимум двумя машинами по бездорожью без связи.",
+"kk": "Байланыс жоқ жолсыз жерлерде кемінде екі көлікпен жүріңіз.",
+"en": "Travel with at least two vehicles on off-road stretches without signal."
+}
+},
+{
+"code": "use_4wd",
+"factor": "vehicle_mismatch",
+"param": "",
+"condition": "always",
+"text": {
+"ru": "Для этого участка нужен полноприводный автомобиль.",
+"kk": "Бұл учаскеге толық жетекті көлік қажет.",
+"en": "This section requires a 4WD vehicle."
+}
+},
+{
+"code": "split_day",
+"factor": "long_drive",
+"param": "",
+"condition": "always",
+"text": {
+"ru": "Разбейте день: больше 8 часов за рулём опасно. Запланируйте ночёвку или смену водителя.",
+"kk": "Күнді бөліңіз: рульде 8 сағаттан артық отыру қауіпті. Түнеу немесе жүргізушіні ауыстыруды жоспарлаңыз.",
+"en": "Split the day: more than 8 hours of driving is risky. Plan an overnight stop or a driver change."
+}
+},
+{
+"code": "wait_out_wind",
+"factor": "wind_dust",
+"param": "",
+"condition": "always",
+"text": {
+"ru": "При сильном ветре на открытой местности переждите порывы, закройте окна, снизьте скорость.",
+"kk": "Ашық жерде қатты жел болса, екпінін күтіңіз, терезелерді жабыңыз, жылдамдықты азайтыңыз.",
+"en": "In strong wind on open terrain, wait out the gusts, close windows and slow down."
+}
+},
+{
+"code": "move_camp",
+"factor": "cliff_camp",
+"param": "{camp}",
+"condition": "always",
+"text": {
+"ru": "Перенесите стоянку дальше от обрыва — не ближе 30 м.",
+"kk": "Тұрақты жар жиегінен алысырақ көшіріңіз — 30 м-ден жақын емес.",
+"en": "Move the camp further from the cliff edge — at least 30 m away."
+}
+},
+{
+"code": "check_permit",
+"factor": "permit_required",
+"param": "{zone}",
+"condition": "always",
+"text": {
+"ru": "Проверьте требования к пропуску в зону до выезда.",
+"kk": "Жолға шықпас бұрын аймаққа рұқсат талаптарын тексеріңіз.",
+"en": "Check the zone's permit requirements before departure."
+}
+},
+{
+"code": "follow_site_rules",
+"factor": "sacred_site_rules",
+"param": "{place}",
+"condition": "always",
+"text": {
+"ru": "Соблюдайте правила посещения святыни (см. запись места).",
+"kk": "Киелі орынға бару ережелерін сақтаңыз (орын жазбасын қараңыз).",
+"en": "Follow the site's visiting rules (see the place record)."
+}
+}
+],
+"cliffs": []
+},
+{
+"edges": [
+{
+"id": "e1",
+"from": "A",
+"to": "B",
+"length_km": 100,
+"surface": "asphalt",
+"offroad": false,
+"requires_4wd": false,
+"no_coverage": true,
+"sor": false,
+"open_terrain": false,
+"restricted": false,
+"zone": null,
+"coords": [],
+"name": "",
+"highway": ""
+}
+],
+"places": [],
+"mitigations": [
+{
+"code": "fuel_at_start",
+"factor": "fuel_gap",
+"param": "",
+"condition": "starts_at_trip_start and fixable_by_full_tank",
+"text": {
+"ru": "Пополните запас топлива до выезда.",
+"kk": "Жолға шығар алдында жанармай қорын толықтырыңыз.",
+"en": "Refuel before departure."
+}
+},
+{
+"code": "carry_extra_fuel",
+"factor": "fuel_gap",
+"param": "{shortfall_km}",
+"condition": "not fixable_by_full_tank",
+"text": {
+"ru": "Даже полного бака не хватит с запасом: возьмите канистры (ещё {param} км хода) или выберите маршрут с заправкой.",
+"kk": "Толық бак та жеткіліксіз: канистра алыңыз (тағы {param} км жүріс) немесе жанармай бекеті бар маршрутты таңдаңыз.",
+"en": "Even a full tank leaves no margin: carry canisters (another {param} km of range) or choose a route with a fuel stop."
+}
+},
+{
+"code": "leave_route_plan",
+"factor": "no_coverage_long",
+"param": "",
+"condition": "always",
+"text": {
+"ru": "Оставьте маршрут и контрольное время близким, возьмите спутниковый мессенджер.",
+"kk": "Маршрут пен бақылау уақытын жақындарыңызға қалдырыңыз, спутниктік байланыс құралын алыңыз.",
+"en": "Leave your route and control time with someone you trust and carry a satellite messenger."
+}
+},
+{
+"code": "avoid_wet_sor",
+"factor": "sor_wet",
+"param": "",
+"condition": "always",
+"text": {
+"ru": "Не езжайте через сор после дождя: выберите объезд или перенесите поездку.",
+"kk": "Жаңбырдан кейін сор арқылы жүрмеңіз: айналма жолды таңдаңыз немесе сапарды кейінге қалдырыңыз.",
+"en": "Do not cross the salt flat after rain: take a detour or postpone the trip."
+}
+},
+{
+"code": "depart_earlier",
+"factor": "after_sunset",
+"param": "{late_min}",
+"condition": "always",
+"text": {
+"ru": "Выезжайте раньше, чтобы прибыть до заката (не меньше чем на {param} мин).",
+"kk": "Күн батқанша жету үшін ертерек шығыңыз (кемінде {param} мин бұрын).",
+"en": "Leave earlier to arrive before sunset (at least {param} min earlier)."
+}
+},
+{
+"code": "carry_water",
+"factor": "heat_water",
+"param": "{need_l}",
+"condition": "always",
+"text": {
+"ru": "Возьмите ещё не менее {param} л воды (5 л на человека в сутки).",
+"kk": "Кемінде тағы {param} л су алыңыз (адам басына тәулігіне 5 л).",
+"en": "Bring at least {param} L more water (5 L per person per day)."
+}
+},
+{
+"code": "second_vehicle",
+"factor": "single_vehicle_offroad",
+"param": "",
+"condition": "always",
+"text": {
+"ru": "Едьте минимум двумя машинами по бездорожью без связи.",
+"kk": "Байланыс жоқ жолсыз жерлерде кемінде екі көлікпен жүріңіз.",
+"en": "Travel with at least two vehicles on off-road stretches without signal."
+}
+},
+{
+"code": "use_4wd",
+"factor": "vehicle_mismatch",
+"param": "",
+"condition": "always",
+"text": {
+"ru": "Для этого участка нужен полноприводный автомобиль.",
+"kk": "Бұл учаскеге толық жетекті көлік қажет.",
+"en": "This section requires a 4WD vehicle."
+}
+},
+{
+"code": "split_day",
+"factor": "long_drive",
+"param": "",
+"condition": "always",
+"text": {
+"ru": "Разбейте день: больше 8 часов за рулём опасно. Запланируйте ночёвку или смену водителя.",
+"kk": "Күнді бөліңіз: рульде 8 сағаттан артық отыру қауіпті. Түнеу немесе жүргізушіні ауыстыруды жоспарлаңыз.",
+"en": "Split the day: more than 8 hours of driving is risky. Plan an overnight stop or a driver change."
+}
+},
+{
+"code": "wait_out_wind",
+"factor": "wind_dust",
+"param": "",
+"condition": "always",
+"text": {
+"ru": "При сильном ветре на открытой местности переждите порывы, закройте окна, снизьте скорость.",
+"kk": "Ашық жерде қатты жел болса, екпінін күтіңіз, терезелерді жабыңыз, жылдамдықты азайтыңыз.",
+"en": "In strong wind on open terrain, wait out the gusts, close windows and slow down."
+}
+},
+{
+"code": "move_camp",
+"factor": "cliff_camp",
+"param": "{camp}",
+"condition": "always",
+"text": {
+"ru": "Перенесите стоянку дальше от обрыва — не ближе 30 м.",
+"kk": "Тұрақты жар жиегінен алысырақ көшіріңіз — 30 м-ден жақын емес.",
+"en": "Move the camp further from the cliff edge — at least 30 m away."
+}
+},
+{
+"code": "check_permit",
+"factor": "permit_required",
+"param": "{zone}",
+"condition": "always",
+"text": {
+"ru": "Проверьте требования к пропуску в зону до выезда.",
+"kk": "Жолға шықпас бұрын аймаққа рұқсат талаптарын тексеріңіз.",
+"en": "Check the zone's permit requirements before departure."
+}
+},
+{
+"code": "follow_site_rules",
+"factor": "sacred_site_rules",
+"param": "{place}",
+"condition": "always",
+"text": {
+"ru": "Соблюдайте правила посещения святыни (см. запись места).",
+"kk": "Киелі орынға бару ережелерін сақтаңыз (орын жазбасын қараңыз).",
+"en": "Follow the site's visiting rules (see the place record)."
+}
+}
+],
+"cliffs": []
+},
+{
+"edges": [
+{
+"id": "e1",
+"from": "A",
+"to": "B",
+"length_km": 31,
+"surface": "offroad",
+"offroad": false,
+"requires_4wd": false,
+"no_coverage": true,
+"sor": false,
+"open_terrain": false,
+"restricted": false,
+"zone": null,
+"coords": [],
+"name": "",
+"highway": ""
+}
+],
+"places": [],
+"mitigations": [
+{
+"code": "fuel_at_start",
+"factor": "fuel_gap",
+"param": "",
+"condition": "starts_at_trip_start and fixable_by_full_tank",
+"text": {
+"ru": "Пополните запас топлива до выезда.",
+"kk": "Жолға шығар алдында жанармай қорын толықтырыңыз.",
+"en": "Refuel before departure."
+}
+},
+{
+"code": "carry_extra_fuel",
+"factor": "fuel_gap",
+"param": "{shortfall_km}",
+"condition": "not fixable_by_full_tank",
+"text": {
+"ru": "Даже полного бака не хватит с запасом: возьмите канистры (ещё {param} км хода) или выберите маршрут с заправкой.",
+"kk": "Толық бак та жеткіліксіз: канистра алыңыз (тағы {param} км жүріс) немесе жанармай бекеті бар маршрутты таңдаңыз.",
+"en": "Even a full tank leaves no margin: carry canisters (another {param} km of range) or choose a route with a fuel stop."
+}
+},
+{
+"code": "leave_route_plan",
+"factor": "no_coverage_long",
+"param": "",
+"condition": "always",
+"text": {
+"ru": "Оставьте маршрут и контрольное время близким, возьмите спутниковый мессенджер.",
+"kk": "Маршрут пен бақылау уақытын жақындарыңызға қалдырыңыз, спутниктік байланыс құралын алыңыз.",
+"en": "Leave your route and control time with someone you trust and carry a satellite messenger."
+}
+},
+{
+"code": "avoid_wet_sor",
+"factor": "sor_wet",
+"param": "",
+"condition": "always",
+"text": {
+"ru": "Не езжайте через сор после дождя: выберите объезд или перенесите поездку.",
+"kk": "Жаңбырдан кейін сор арқылы жүрмеңіз: айналма жолды таңдаңыз немесе сапарды кейінге қалдырыңыз.",
+"en": "Do not cross the salt flat after rain: take a detour or postpone the trip."
+}
+},
+{
+"code": "depart_earlier",
+"factor": "after_sunset",
+"param": "{late_min}",
+"condition": "always",
+"text": {
+"ru": "Выезжайте раньше, чтобы прибыть до заката (не меньше чем на {param} мин).",
+"kk": "Күн батқанша жету үшін ертерек шығыңыз (кемінде {param} мин бұрын).",
+"en": "Leave earlier to arrive before sunset (at least {param} min earlier)."
+}
+},
+{
+"code": "carry_water",
+"factor": "heat_water",
+"param": "{need_l}",
+"condition": "always",
+"text": {
+"ru": "Возьмите ещё не менее {param} л воды (5 л на человека в сутки).",
+"kk": "Кемінде тағы {param} л су алыңыз (адам басына тәулігіне 5 л).",
+"en": "Bring at least {param} L more water (5 L per person per day)."
+}
+},
+{
+"code": "second_vehicle",
+"factor": "single_vehicle_offroad",
+"param": "",
+"condition": "always",
+"text": {
+"ru": "Едьте минимум двумя машинами по бездорожью без связи.",
+"kk": "Байланыс жоқ жолсыз жерлерде кемінде екі көлікпен жүріңіз.",
+"en": "Travel with at least two vehicles on off-road stretches without signal."
+}
+},
+{
+"code": "use_4wd",
+"factor": "vehicle_mismatch",
+"param": "",
+"condition": "always",
+"text": {
+"ru": "Для этого участка нужен полноприводный автомобиль.",
+"kk": "Бұл учаскеге толық жетекті көлік қажет.",
+"en": "This section requires a 4WD vehicle."
+}
+},
+{
+"code": "split_day",
+"factor": "long_drive",
+"param": "",
+"condition": "always",
+"text": {
+"ru": "Разбейте день: больше 8 часов за рулём опасно. Запланируйте ночёвку или смену водителя.",
+"kk": "Күнді бөліңіз: рульде 8 сағаттан артық отыру қауіпті. Түнеу немесе жүргізушіні ауыстыруды жоспарлаңыз.",
+"en": "Split the day: more than 8 hours of driving is risky. Plan an overnight stop or a driver change."
+}
+},
+{
+"code": "wait_out_wind",
+"factor": "wind_dust",
+"param": "",
+"condition": "always",
+"text": {
+"ru": "При сильном ветре на открытой местности переждите порывы, закройте окна, снизьте скорость.",
+"kk": "Ашық жерде қатты жел болса, екпінін күтіңіз, терезелерді жабыңыз, жылдамдықты азайтыңыз.",
+"en": "In strong wind on open terrain, wait out the gusts, close windows and slow down."
+}
+},
+{
+"code": "move_camp",
+"factor": "cliff_camp",
+"param": "{camp}",
+"condition": "always",
+"text": {
+"ru": "Перенесите стоянку дальше от обрыва — не ближе 30 м.",
+"kk": "Тұрақты жар жиегінен алысырақ көшіріңіз — 30 м-ден жақын емес.",
+"en": "Move the camp further from the cliff edge — at least 30 m away."
+}
+},
+{
+"code": "check_permit",
+"factor": "permit_required",
+"param": "{zone}",
+"condition": "always",
+"text": {
+"ru": "Проверьте требования к пропуску в зону до выезда.",
+"kk": "Жолға шықпас бұрын аймаққа рұқсат талаптарын тексеріңіз.",
+"en": "Check the zone's permit requirements before departure."
+}
+},
+{
+"code": "follow_site_rules",
+"factor": "sacred_site_rules",
+"param": "{place}",
+"condition": "always",
+"text": {
+"ru": "Соблюдайте правила посещения святыни (см. запись места).",
+"kk": "Киелі орынға бару ережелерін сақтаңыз (орын жазбасын қараңыз).",
+"en": "Follow the site's visiting rules (see the place record)."
+}
+}
+],
+"cliffs": []
+},
+{
+"edges": [
+{
+"id": "e",
+"from": "A",
+"to": "B",
+"length_km": 480,
+"surface": "asphalt",
+"offroad": false,
+"requires_4wd": false,
+"no_coverage": false,
+"sor": false,
+"open_terrain": false,
+"restricted": false,
+"zone": null,
+"coords": [],
+"name": "",
+"highway": ""
+}
+],
+"places": [],
+"mitigations": [
+{
+"code": "fuel_at_start",
+"factor": "fuel_gap",
+"param": "",
+"condition": "starts_at_trip_start and fixable_by_full_tank",
+"text": {
+"ru": "Пополните запас топлива до выезда.",
+"kk": "Жолға шығар алдында жанармай қорын толықтырыңыз.",
+"en": "Refuel before departure."
+}
+},
+{
+"code": "carry_extra_fuel",
+"factor": "fuel_gap",
+"param": "{shortfall_km}",
+"condition": "not fixable_by_full_tank",
+"text": {
+"ru": "Даже полного бака не хватит с запасом: возьмите канистры (ещё {param} км хода) или выберите маршрут с заправкой.",
+"kk": "Толық бак та жеткіліксіз: канистра алыңыз (тағы {param} км жүріс) немесе жанармай бекеті бар маршрутты таңдаңыз.",
+"en": "Even a full tank leaves no margin: carry canisters (another {param} km of range) or choose a route with a fuel stop."
+}
+},
+{
+"code": "leave_route_plan",
+"factor": "no_coverage_long",
+"param": "",
+"condition": "always",
+"text": {
+"ru": "Оставьте маршрут и контрольное время близким, возьмите спутниковый мессенджер.",
+"kk": "Маршрут пен бақылау уақытын жақындарыңызға қалдырыңыз, спутниктік байланыс құралын алыңыз.",
+"en": "Leave your route and control time with someone you trust and carry a satellite messenger."
+}
+},
+{
+"code": "avoid_wet_sor",
+"factor": "sor_wet",
+"param": "",
+"condition": "always",
+"text": {
+"ru": "Не езжайте через сор после дождя: выберите объезд или перенесите поездку.",
+"kk": "Жаңбырдан кейін сор арқылы жүрмеңіз: айналма жолды таңдаңыз немесе сапарды кейінге қалдырыңыз.",
+"en": "Do not cross the salt flat after rain: take a detour or postpone the trip."
+}
+},
+{
+"code": "depart_earlier",
+"factor": "after_sunset",
+"param": "{late_min}",
+"condition": "always",
+"text": {
+"ru": "Выезжайте раньше, чтобы прибыть до заката (не меньше чем на {param} мин).",
+"kk": "Күн батқанша жету үшін ертерек шығыңыз (кемінде {param} мин бұрын).",
+"en": "Leave earlier to arrive before sunset (at least {param} min earlier)."
+}
+},
+{
+"code": "carry_water",
+"factor": "heat_water",
+"param": "{need_l}",
+"condition": "always",
+"text": {
+"ru": "Возьмите ещё не менее {param} л воды (5 л на человека в сутки).",
+"kk": "Кемінде тағы {param} л су алыңыз (адам басына тәулігіне 5 л).",
+"en": "Bring at least {param} L more water (5 L per person per day)."
+}
+},
+{
+"code": "second_vehicle",
+"factor": "single_vehicle_offroad",
+"param": "",
+"condition": "always",
+"text": {
+"ru": "Едьте минимум двумя машинами по бездорожью без связи.",
+"kk": "Байланыс жоқ жолсыз жерлерде кемінде екі көлікпен жүріңіз.",
+"en": "Travel with at least two vehicles on off-road stretches without signal."
+}
+},
+{
+"code": "use_4wd",
+"factor": "vehicle_mismatch",
+"param": "",
+"condition": "always",
+"text": {
+"ru": "Для этого участка нужен полноприводный автомобиль.",
+"kk": "Бұл учаскеге толық жетекті көлік қажет.",
+"en": "This section requires a 4WD vehicle."
+}
+},
+{
+"code": "split_day",
+"factor": "long_drive",
+"param": "",
+"condition": "always",
+"text": {
+"ru": "Разбейте день: больше 8 часов за рулём опасно. Запланируйте ночёвку или смену водителя.",
+"kk": "Күнді бөліңіз: рульде 8 сағаттан артық отыру қауіпті. Түнеу немесе жүргізушіні ауыстыруды жоспарлаңыз.",
+"en": "Split the day: more than 8 hours of driving is risky. Plan an overnight stop or a driver change."
+}
+},
+{
+"code": "wait_out_wind",
+"factor": "wind_dust",
+"param": "",
+"condition": "always",
+"text": {
+"ru": "При сильном ветре на открытой местности переждите порывы, закройте окна, снизьте скорость.",
+"kk": "Ашық жерде қатты жел болса, екпінін күтіңіз, терезелерді жабыңыз, жылдамдықты азайтыңыз.",
+"en": "In strong wind on open terrain, wait out the gusts, close windows and slow down."
+}
+},
+{
+"code": "move_camp",
+"factor": "cliff_camp",
+"param": "{camp}",
+"condition": "always",
+"text": {
+"ru": "Перенесите стоянку дальше от обрыва — не ближе 30 м.",
+"kk": "Тұрақты жар жиегінен алысырақ көшіріңіз — 30 м-ден жақын емес.",
+"en": "Move the camp further from the cliff edge — at least 30 m away."
+}
+},
+{
+"code": "check_permit",
+"factor": "permit_required",
+"param": "{zone}",
+"condition": "always",
+"text": {
+"ru": "Проверьте требования к пропуску в зону до выезда.",
+"kk": "Жолға шықпас бұрын аймаққа рұқсат талаптарын тексеріңіз.",
+"en": "Check the zone's permit requirements before departure."
+}
+},
+{
+"code": "follow_site_rules",
+"factor": "sacred_site_rules",
+"param": "{place}",
+"condition": "always",
+"text": {
+"ru": "Соблюдайте правила посещения святыни (см. запись места).",
+"kk": "Киелі орынға бару ережелерін сақтаңыз (орын жазбасын қараңыз).",
+"en": "Follow the site's visiting rules (see the place record)."
+}
+}
+],
+"cliffs": []
+},
+{
+"edges": [
+{
+"id": "e",
+"from": "A",
+"to": "B",
+"length_km": 481,
+"surface": "asphalt",
+"offroad": false,
+"requires_4wd": false,
+"no_coverage": false,
+"sor": false,
+"open_terrain": false,
+"restricted": false,
+"zone": null,
+"coords": [],
+"name": "",
+"highway": ""
+}
+],
+"places": [],
+"mitigations": [
+{
+"code": "fuel_at_start",
+"factor": "fuel_gap",
+"param": "",
+"condition": "starts_at_trip_start and fixable_by_full_tank",
+"text": {
+"ru": "Пополните запас топлива до выезда.",
+"kk": "Жолға шығар алдында жанармай қорын толықтырыңыз.",
+"en": "Refuel before departure."
+}
+},
+{
+"code": "carry_extra_fuel",
+"factor": "fuel_gap",
+"param": "{shortfall_km}",
+"condition": "not fixable_by_full_tank",
+"text": {
+"ru": "Даже полного бака не хватит с запасом: возьмите канистры (ещё {param} км хода) или выберите маршрут с заправкой.",
+"kk": "Толық бак та жеткіліксіз: канистра алыңыз (тағы {param} км жүріс) немесе жанармай бекеті бар маршрутты таңдаңыз.",
+"en": "Even a full tank leaves no margin: carry canisters (another {param} km of range) or choose a route with a fuel stop."
+}
+},
+{
+"code": "leave_route_plan",
+"factor": "no_coverage_long",
+"param": "",
+"condition": "always",
+"text": {
+"ru": "Оставьте маршрут и контрольное время близким, возьмите спутниковый мессенджер.",
+"kk": "Маршрут пен бақылау уақытын жақындарыңызға қалдырыңыз, спутниктік байланыс құралын алыңыз.",
+"en": "Leave your route and control time with someone you trust and carry a satellite messenger."
+}
+},
+{
+"code": "avoid_wet_sor",
+"factor": "sor_wet",
+"param": "",
+"condition": "always",
+"text": {
+"ru": "Не езжайте через сор после дождя: выберите объезд или перенесите поездку.",
+"kk": "Жаңбырдан кейін сор арқылы жүрмеңіз: айналма жолды таңдаңыз немесе сапарды кейінге қалдырыңыз.",
+"en": "Do not cross the salt flat after rain: take a detour or postpone the trip."
+}
+},
+{
+"code": "depart_earlier",
+"factor": "after_sunset",
+"param": "{late_min}",
+"condition": "always",
+"text": {
+"ru": "Выезжайте раньше, чтобы прибыть до заката (не меньше чем на {param} мин).",
+"kk": "Күн батқанша жету үшін ертерек шығыңыз (кемінде {param} мин бұрын).",
+"en": "Leave earlier to arrive before sunset (at least {param} min earlier)."
+}
+},
+{
+"code": "carry_water",
+"factor": "heat_water",
+"param": "{need_l}",
+"condition": "always",
+"text": {
+"ru": "Возьмите ещё не менее {param} л воды (5 л на человека в сутки).",
+"kk": "Кемінде тағы {param} л су алыңыз (адам басына тәулігіне 5 л).",
+"en": "Bring at least {param} L more water (5 L per person per day)."
+}
+},
+{
+"code": "second_vehicle",
+"factor": "single_vehicle_offroad",
+"param": "",
+"condition": "always",
+"text": {
+"ru": "Едьте минимум двумя машинами по бездорожью без связи.",
+"kk": "Байланыс жоқ жолсыз жерлерде кемінде екі көлікпен жүріңіз.",
+"en": "Travel with at least two vehicles on off-road stretches without signal."
+}
+},
+{
+"code": "use_4wd",
+"factor": "vehicle_mismatch",
+"param": "",
+"condition": "always",
+"text": {
+"ru": "Для этого участка нужен полноприводный автомобиль.",
+"kk": "Бұл учаскеге толық жетекті көлік қажет.",
+"en": "This section requires a 4WD vehicle."
+}
+},
+{
+"code": "split_day",
+"factor": "long_drive",
+"param": "",
+"condition": "always",
+"text": {
+"ru": "Разбейте день: больше 8 часов за рулём опасно. Запланируйте ночёвку или смену водителя.",
+"kk": "Күнді бөліңіз: рульде 8 сағаттан артық отыру қауіпті. Түнеу немесе жүргізушіні ауыстыруды жоспарлаңыз.",
+"en": "Split the day: more than 8 hours of driving is risky. Plan an overnight stop or a driver change."
+}
+},
+{
+"code": "wait_out_wind",
+"factor": "wind_dust",
+"param": "",
+"condition": "always",
+"text": {
+"ru": "При сильном ветре на открытой местности переждите порывы, закройте окна, снизьте скорость.",
+"kk": "Ашық жерде қатты жел болса, екпінін күтіңіз, терезелерді жабыңыз, жылдамдықты азайтыңыз.",
+"en": "In strong wind on open terrain, wait out the gusts, close windows and slow down."
+}
+},
+{
+"code": "move_camp",
+"factor": "cliff_camp",
+"param": "{camp}",
+"condition": "always",
+"text": {
+"ru": "Перенесите стоянку дальше от обрыва — не ближе 30 м.",
+"kk": "Тұрақты жар жиегінен алысырақ көшіріңіз — 30 м-ден жақын емес.",
+"en": "Move the camp further from the cliff edge — at least 30 m away."
+}
+},
+{
+"code": "check_permit",
+"factor": "permit_required",
+"param": "{zone}",
+"condition": "always",
+"text": {
+"ru": "Проверьте требования к пропуску в зону до выезда.",
+"kk": "Жолға шықпас бұрын аймаққа рұқсат талаптарын тексеріңіз.",
+"en": "Check the zone's permit requirements before departure."
+}
+},
+{
+"code": "follow_site_rules",
+"factor": "sacred_site_rules",
+"param": "{place}",
+"condition": "always",
+"text": {
+"ru": "Соблюдайте правила посещения святыни (см. запись места).",
+"kk": "Киелі орынға бару ережелерін сақтаңыз (орын жазбасын қараңыз).",
+"en": "Follow the site's visiting rules (see the place record)."
+}
+}
+],
+"cliffs": []
+},
+{
+"edges": [
+{
+"id": "o",
+"from": "A",
+"to": "B",
+"length_km": 30,
+"surface": "asphalt",
+"offroad": false,
+"requires_4wd": false,
+"no_coverage": false,
+"sor": false,
+"open_terrain": true,
+"restricted": false,
+"zone": null,
+"coords": [],
+"name": "",
+"highway": ""
+},
+{
+"id": "r",
+"from": "B",
+"to": "C",
+"length_km": 20,
+"surface": "asphalt",
+"offroad": false,
+"requires_4wd": true,
+"no_coverage": false,
+"sor": false,
+"open_terrain": false,
+"restricted": false,
+"zone": null,
+"coords": [],
+"name": "",
+"highway": ""
+},
+{
+"id": "z",
+"from": "C",
+"to": "D",
+"length_km": 10,
+"surface": "asphalt",
+"offroad": false,
+"requires_4wd": false,
+"no_coverage": false,
+"sor": false,
+"open_terrain": false,
+"restricted": true,
+"zone": "Z1",
+"coords": [],
+"name": "",
+"highway": ""
+}
+],
+"places": [],
+"mitigations": [
+{
+"code": "fuel_at_start",
+"factor": "fuel_gap",
+"param": "",
+"condition": "starts_at_trip_start and fixable_by_full_tank",
+"text": {
+"ru": "Пополните запас топлива до выезда.",
+"kk": "Жолға шығар алдында жанармай қорын толықтырыңыз.",
+"en": "Refuel before departure."
+}
+},
+{
+"code": "carry_extra_fuel",
+"factor": "fuel_gap",
+"param": "{shortfall_km}",
+"condition": "not fixable_by_full_tank",
+"text": {
+"ru": "Даже полного бака не хватит с запасом: возьмите канистры (ещё {param} км хода) или выберите маршрут с заправкой.",
+"kk": "Толық бак та жеткіліксіз: канистра алыңыз (тағы {param} км жүріс) немесе жанармай бекеті бар маршрутты таңдаңыз.",
+"en": "Even a full tank leaves no margin: carry canisters (another {param} km of range) or choose a route with a fuel stop."
+}
+},
+{
+"code": "leave_route_plan",
+"factor": "no_coverage_long",
+"param": "",
+"condition": "always",
+"text": {
+"ru": "Оставьте маршрут и контрольное время близким, возьмите спутниковый мессенджер.",
+"kk": "Маршрут пен бақылау уақытын жақындарыңызға қалдырыңыз, спутниктік байланыс құралын алыңыз.",
+"en": "Leave your route and control time with someone you trust and carry a satellite messenger."
+}
+},
+{
+"code": "avoid_wet_sor",
+"factor": "sor_wet",
+"param": "",
+"condition": "always",
+"text": {
+"ru": "Не езжайте через сор после дождя: выберите объезд или перенесите поездку.",
+"kk": "Жаңбырдан кейін сор арқылы жүрмеңіз: айналма жолды таңдаңыз немесе сапарды кейінге қалдырыңыз.",
+"en": "Do not cross the salt flat after rain: take a detour or postpone the trip."
+}
+},
+{
+"code": "depart_earlier",
+"factor": "after_sunset",
+"param": "{late_min}",
+"condition": "always",
+"text": {
+"ru": "Выезжайте раньше, чтобы прибыть до заката (не меньше чем на {param} мин).",
+"kk": "Күн батқанша жету үшін ертерек шығыңыз (кемінде {param} мин бұрын).",
+"en": "Leave earlier to arrive before sunset (at least {param} min earlier)."
+}
+},
+{
+"code": "carry_water",
+"factor": "heat_water",
+"param": "{need_l}",
+"condition": "always",
+"text": {
+"ru": "Возьмите ещё не менее {param} л воды (5 л на человека в сутки).",
+"kk": "Кемінде тағы {param} л су алыңыз (адам басына тәулігіне 5 л).",
+"en": "Bring at least {param} L more water (5 L per person per day)."
+}
+},
+{
+"code": "second_vehicle",
+"factor": "single_vehicle_offroad",
+"param": "",
+"condition": "always",
+"text": {
+"ru": "Едьте минимум двумя машинами по бездорожью без связи.",
+"kk": "Байланыс жоқ жолсыз жерлерде кемінде екі көлікпен жүріңіз.",
+"en": "Travel with at least two vehicles on off-road stretches without signal."
+}
+},
+{
+"code": "use_4wd",
+"factor": "vehicle_mismatch",
+"param": "",
+"condition": "always",
+"text": {
+"ru": "Для этого участка нужен полноприводный автомобиль.",
+"kk": "Бұл учаскеге толық жетекті көлік қажет.",
+"en": "This section requires a 4WD vehicle."
+}
+},
+{
+"code": "split_day",
+"factor": "long_drive",
+"param": "",
+"condition": "always",
+"text": {
+"ru": "Разбейте день: больше 8 часов за рулём опасно. Запланируйте ночёвку или смену водителя.",
+"kk": "Күнді бөліңіз: рульде 8 сағаттан артық отыру қауіпті. Түнеу немесе жүргізушіні ауыстыруды жоспарлаңыз.",
+"en": "Split the day: more than 8 hours of driving is risky. Plan an overnight stop or a driver change."
+}
+},
+{
+"code": "wait_out_wind",
+"factor": "wind_dust",
+"param": "",
+"condition": "always",
+"text": {
+"ru": "При сильном ветре на открытой местности переждите порывы, закройте окна, снизьте скорость.",
+"kk": "Ашық жерде қатты жел болса, екпінін күтіңіз, терезелерді жабыңыз, жылдамдықты азайтыңыз.",
+"en": "In strong wind on open terrain, wait out the gusts, close windows and slow down."
+}
+},
+{
+"code": "move_camp",
+"factor": "cliff_camp",
+"param": "{camp}",
+"condition": "always",
+"text": {
+"ru": "Перенесите стоянку дальше от обрыва — не ближе 30 м.",
+"kk": "Тұрақты жар жиегінен алысырақ көшіріңіз — 30 м-ден жақын емес.",
+"en": "Move the camp further from the cliff edge — at least 30 m away."
+}
+},
+{
+"code": "check_permit",
+"factor": "permit_required",
+"param": "{zone}",
+"condition": "always",
+"text": {
+"ru": "Проверьте требования к пропуску в зону до выезда.",
+"kk": "Жолға шықпас бұрын аймаққа рұқсат талаптарын тексеріңіз.",
+"en": "Check the zone's permit requirements before departure."
+}
+},
+{
+"code": "follow_site_rules",
+"factor": "sacred_site_rules",
+"param": "{place}",
+"condition": "always",
+"text": {
+"ru": "Соблюдайте правила посещения святыни (см. запись места).",
+"kk": "Киелі орынға бару ережелерін сақтаңыз (орын жазбасын қараңыз).",
+"en": "Follow the site's visiting rules (see the place record)."
+}
+}
+],
+"cliffs": []
+},
+{
+"edges": [
+{
+"id": "AB",
+"from": "A",
+"to": "B",
+"length_km": 60,
+"surface": "asphalt",
+"offroad": false,
+"requires_4wd": false,
+"no_coverage": false,
+"sor": false,
+"open_terrain": false,
+"restricted": false,
+"zone": null,
+"coords": [
+[
+51.17,
+43.65
+],
+[
+51.9,
+43.6
+]
+],
+"name": "",
+"highway": ""
+}
+],
+"places": [],
+"mitigations": [
+{
+"code": "fuel_at_start",
+"factor": "fuel_gap",
+"param": "",
+"condition": "starts_at_trip_start and fixable_by_full_tank",
+"text": {
+"ru": "Пополните запас топлива до выезда.",
+"kk": "Жолға шығар алдында жанармай қорын толықтырыңыз.",
+"en": "Refuel before departure."
+}
+},
+{
+"code": "carry_extra_fuel",
+"factor": "fuel_gap",
+"param": "{shortfall_km}",
+"condition": "not fixable_by_full_tank",
+"text": {
+"ru": "Даже полного бака не хватит с запасом: возьмите канистры (ещё {param} км хода) или выберите маршрут с заправкой.",
+"kk": "Толық бак та жеткіліксіз: канистра алыңыз (тағы {param} км жүріс) немесе жанармай бекеті бар маршрутты таңдаңыз.",
+"en": "Even a full tank leaves no margin: carry canisters (another {param} km of range) or choose a route with a fuel stop."
+}
+},
+{
+"code": "leave_route_plan",
+"factor": "no_coverage_long",
+"param": "",
+"condition": "always",
+"text": {
+"ru": "Оставьте маршрут и контрольное время близким, возьмите спутниковый мессенджер.",
+"kk": "Маршрут пен бақылау уақытын жақындарыңызға қалдырыңыз, спутниктік байланыс құралын алыңыз.",
+"en": "Leave your route and control time with someone you trust and carry a satellite messenger."
+}
+},
+{
+"code": "avoid_wet_sor",
+"factor": "sor_wet",
+"param": "",
+"condition": "always",
+"text": {
+"ru": "Не езжайте через сор после дождя: выберите объезд или перенесите поездку.",
+"kk": "Жаңбырдан кейін сор арқылы жүрмеңіз: айналма жолды таңдаңыз немесе сапарды кейінге қалдырыңыз.",
+"en": "Do not cross the salt flat after rain: take a detour or postpone the trip."
+}
+},
+{
+"code": "depart_earlier",
+"factor": "after_sunset",
+"param": "{late_min}",
+"condition": "always",
+"text": {
+"ru": "Выезжайте раньше, чтобы прибыть до заката (не меньше чем на {param} мин).",
+"kk": "Күн батқанша жету үшін ертерек шығыңыз (кемінде {param} мин бұрын).",
+"en": "Leave earlier to arrive before sunset (at least {param} min earlier)."
+}
+},
+{
+"code": "carry_water",
+"factor": "heat_water",
+"param": "{need_l}",
+"condition": "always",
+"text": {
+"ru": "Возьмите ещё не менее {param} л воды (5 л на человека в сутки).",
+"kk": "Кемінде тағы {param} л су алыңыз (адам басына тәулігіне 5 л).",
+"en": "Bring at least {param} L more water (5 L per person per day)."
+}
+},
+{
+"code": "second_vehicle",
+"factor": "single_vehicle_offroad",
+"param": "",
+"condition": "always",
+"text": {
+"ru": "Едьте минимум двумя машинами по бездорожью без связи.",
+"kk": "Байланыс жоқ жолсыз жерлерде кемінде екі көлікпен жүріңіз.",
+"en": "Travel with at least two vehicles on off-road stretches without signal."
+}
+},
+{
+"code": "use_4wd",
+"factor": "vehicle_mismatch",
+"param": "",
+"condition": "always",
+"text": {
+"ru": "Для этого участка нужен полноприводный автомобиль.",
+"kk": "Бұл учаскеге толық жетекті көлік қажет.",
+"en": "This section requires a 4WD vehicle."
+}
+},
+{
+"code": "split_day",
+"factor": "long_drive",
+"param": "",
+"condition": "always",
+"text": {
+"ru": "Разбейте день: больше 8 часов за рулём опасно. Запланируйте ночёвку или смену водителя.",
+"kk": "Күнді бөліңіз: рульде 8 сағаттан артық отыру қауіпті. Түнеу немесе жүргізушіні ауыстыруды жоспарлаңыз.",
+"en": "Split the day: more than 8 hours of driving is risky. Plan an overnight stop or a driver change."
+}
+},
+{
+"code": "wait_out_wind",
+"factor": "wind_dust",
+"param": "",
+"condition": "always",
+"text": {
+"ru": "При сильном ветре на открытой местности переждите порывы, закройте окна, снизьте скорость.",
+"kk": "Ашық жерде қатты жел болса, екпінін күтіңіз, терезелерді жабыңыз, жылдамдықты азайтыңыз.",
+"en": "In strong wind on open terrain, wait out the gusts, close windows and slow down."
+}
+},
+{
+"code": "move_camp",
+"factor": "cliff_camp",
+"param": "{camp}",
+"condition": "always",
+"text": {
+"ru": "Перенесите стоянку дальше от обрыва — не ближе 30 м.",
+"kk": "Тұрақты жар жиегінен алысырақ көшіріңіз — 30 м-ден жақын емес.",
+"en": "Move the camp further from the cliff edge — at least 30 m away."
+}
+},
+{
+"code": "check_permit",
+"factor": "permit_required",
+"param": "{zone}",
+"condition": "always",
+"text": {
+"ru": "Проверьте требования к пропуску в зону до выезда.",
+"kk": "Жолға шықпас бұрын аймаққа рұқсат талаптарын тексеріңіз.",
+"en": "Check the zone's permit requirements before departure."
+}
+},
+{
+"code": "follow_site_rules",
+"factor": "sacred_site_rules",
+"param": "{place}",
+"condition": "always",
+"text": {
+"ru": "Соблюдайте правила посещения святыни (см. запись места).",
+"kk": "Киелі орынға бару ережелерін сақтаңыз (орын жазбасын қараңыз).",
+"en": "Follow the site's visiting rules (see the place record)."
+}
+}
+],
+"cliffs": []
+},
+{
+"edges": [
+{
+"id": "x1",
+"from": "A",
+"to": "B",
+"length_km": 10,
+"surface": "offroad",
+"offroad": true,
+"requires_4wd": false,
+"no_coverage": true,
+"sor": false,
+"open_terrain": false,
+"restricted": false,
+"zone": null,
+"coords": [],
+"name": "",
+"highway": ""
+},
+{
+"id": "x2",
+"from": "B",
+"to": "A",
+"length_km": 10,
+"surface": "offroad",
+"offroad": true,
+"requires_4wd": false,
+"no_coverage": true,
+"sor": false,
+"open_terrain": false,
+"restricted": false,
+"zone": null,
+"coords": [],
+"name": "",
+"highway": ""
+}
+],
+"places": [],
+"mitigations": [
+{
+"code": "fuel_at_start",
+"factor": "fuel_gap",
+"param": "",
+"condition": "starts_at_trip_start and fixable_by_full_tank",
+"text": {
+"ru": "Пополните запас топлива до выезда.",
+"kk": "Жолға шығар алдында жанармай қорын толықтырыңыз.",
+"en": "Refuel before departure."
+}
+},
+{
+"code": "carry_extra_fuel",
+"factor": "fuel_gap",
+"param": "{shortfall_km}",
+"condition": "not fixable_by_full_tank",
+"text": {
+"ru": "Даже полного бака не хватит с запасом: возьмите канистры (ещё {param} км хода) или выберите маршрут с заправкой.",
+"kk": "Толық бак та жеткіліксіз: канистра алыңыз (тағы {param} км жүріс) немесе жанармай бекеті бар маршрутты таңдаңыз.",
+"en": "Even a full tank leaves no margin: carry canisters (another {param} km of range) or choose a route with a fuel stop."
+}
+},
+{
+"code": "leave_route_plan",
+"factor": "no_coverage_long",
+"param": "",
+"condition": "always",
+"text": {
+"ru": "Оставьте маршрут и контрольное время близким, возьмите спутниковый мессенджер.",
+"kk": "Маршрут пен бақылау уақытын жақындарыңызға қалдырыңыз, спутниктік байланыс құралын алыңыз.",
+"en": "Leave your route and control time with someone you trust and carry a satellite messenger."
+}
+},
+{
+"code": "avoid_wet_sor",
+"factor": "sor_wet",
+"param": "",
+"condition": "always",
+"text": {
+"ru": "Не езжайте через сор после дождя: выберите объезд или перенесите поездку.",
+"kk": "Жаңбырдан кейін сор арқылы жүрмеңіз: айналма жолды таңдаңыз немесе сапарды кейінге қалдырыңыз.",
+"en": "Do not cross the salt flat after rain: take a detour or postpone the trip."
+}
+},
+{
+"code": "depart_earlier",
+"factor": "after_sunset",
+"param": "{late_min}",
+"condition": "always",
+"text": {
+"ru": "Выезжайте раньше, чтобы прибыть до заката (не меньше чем на {param} мин).",
+"kk": "Күн батқанша жету үшін ертерек шығыңыз (кемінде {param} мин бұрын).",
+"en": "Leave earlier to arrive before sunset (at least {param} min earlier)."
+}
+},
+{
+"code": "carry_water",
+"factor": "heat_water",
+"param": "{need_l}",
+"condition": "always",
+"text": {
+"ru": "Возьмите ещё не менее {param} л воды (5 л на человека в сутки).",
+"kk": "Кемінде тағы {param} л су алыңыз (адам басына тәулігіне 5 л).",
+"en": "Bring at least {param} L more water (5 L per person per day)."
+}
+},
+{
+"code": "second_vehicle",
+"factor": "single_vehicle_offroad",
+"param": "",
+"condition": "always",
+"text": {
+"ru": "Едьте минимум двумя машинами по бездорожью без связи.",
+"kk": "Байланыс жоқ жолсыз жерлерде кемінде екі көлікпен жүріңіз.",
+"en": "Travel with at least two vehicles on off-road stretches without signal."
+}
+},
+{
+"code": "use_4wd",
+"factor": "vehicle_mismatch",
+"param": "",
+"condition": "always",
+"text": {
+"ru": "Для этого участка нужен полноприводный автомобиль.",
+"kk": "Бұл учаскеге толық жетекті көлік қажет.",
+"en": "This section requires a 4WD vehicle."
+}
+},
+{
+"code": "split_day",
+"factor": "long_drive",
+"param": "",
+"condition": "always",
+"text": {
+"ru": "Разбейте день: больше 8 часов за рулём опасно. Запланируйте ночёвку или смену водителя.",
+"kk": "Күнді бөліңіз: рульде 8 сағаттан артық отыру қауіпті. Түнеу немесе жүргізушіні ауыстыруды жоспарлаңыз.",
+"en": "Split the day: more than 8 hours of driving is risky. Plan an overnight stop or a driver change."
+}
+},
+{
+"code": "wait_out_wind",
+"factor": "wind_dust",
+"param": "",
+"condition": "always",
+"text": {
+"ru": "При сильном ветре на открытой местности переждите порывы, закройте окна, снизьте скорость.",
+"kk": "Ашық жерде қатты жел болса, екпінін күтіңіз, терезелерді жабыңыз, жылдамдықты азайтыңыз.",
+"en": "In strong wind on open terrain, wait out the gusts, close windows and slow down."
+}
+},
+{
+"code": "move_camp",
+"factor": "cliff_camp",
+"param": "{camp}",
+"condition": "always",
+"text": {
+"ru": "Перенесите стоянку дальше от обрыва — не ближе 30 м.",
+"kk": "Тұрақты жар жиегінен алысырақ көшіріңіз — 30 м-ден жақын емес.",
+"en": "Move the camp further from the cliff edge — at least 30 m away."
+}
+},
+{
+"code": "check_permit",
+"factor": "permit_required",
+"param": "{zone}",
+"condition": "always",
+"text": {
+"ru": "Проверьте требования к пропуску в зону до выезда.",
+"kk": "Жолға шықпас бұрын аймаққа рұқсат талаптарын тексеріңіз.",
+"en": "Check the zone's permit requirements before departure."
+}
+},
+{
+"code": "follow_site_rules",
+"factor": "sacred_site_rules",
+"param": "{place}",
+"condition": "always",
+"text": {
+"ru": "Соблюдайте правила посещения святыни (см. запись места).",
+"kk": "Киелі орынға бару ережелерін сақтаңыз (орын жазбасын қараңыз).",
+"en": "Follow the site's visiting rules (see the place record)."
+}
+}
+],
+"cliffs": []
+},
+{
+"edges": [
+{
+"id": "w100.0",
+"from": "n1",
+"to": "n2",
+"length_km": 20.143382,
+"surface": "asphalt",
+"offroad": false,
+"requires_4wd": false,
+"no_coverage": false,
+"sor": false,
+"open_terrain": false,
+"restricted": false,
+"zone": null,
+"coords": [
+[
+51.15,
+43.65
+],
+[
+51.4,
+43.66
+]
+],
+"name": "A-1",
+"highway": "primary"
+},
+{
+"id": "w100.0r",
+"from": "n2",
+"to": "n1",
+"length_km": 20.143382,
+"surface": "asphalt",
+"offroad": false,
+"requires_4wd": false,
+"no_coverage": false,
+"sor": false,
+"open_terrain": false,
+"restricted": false,
+"zone": null,
+"coords": [
+[
+51.4,
+43.66
+],
+[
+51.15,
+43.65
+]
+],
+"name": "A-1",
+"highway": "primary"
+},
+{
+"id": "w100.1",
+"from": "n2",
+"to": "n3",
+"length_km": 24.547538,
+"surface": "asphalt",
+"offroad": false,
+"requires_4wd": false,
+"no_coverage": false,
+"sor": false,
+"open_terrain": false,
+"restricted": false,
+"zone": null,
+"coords": [
+[
+51.4,
+43.66
+],
+[
+51.7,
+43.62
+]
+],
+"name": "A-1",
+"highway": "primary"
+},
+{
+"id": "w100.1r",
+"from": "n3",
+"to": "n2",
+"length_km": 24.547538,
+"surface": "asphalt",
+"offroad": false,
+"requires_4wd": false,
+"no_coverage": false,
+"sor": false,
+"open_terrain": false,
+"restricted": false,
+"zone": null,
+"coords": [
+[
+51.7,
+43.62
+],
+[
+51.4,
+43.66
+]
+],
+"name": "A-1",
+"highway": "primary"
+},
+{
+"id": "w100.2",
+"from": "n3",
+"to": "n4",
+"length_km": 24.255442,
+"surface": "asphalt",
+"offroad": false,
+"requires_4wd": false,
+"no_coverage": false,
+"sor": false,
+"open_terrain": false,
+"restricted": false,
+"zone": null,
+"coords": [
+[
+51.7,
+43.62
+],
+[
+52.0,
+43.6
+]
+],
+"name": "A-1",
+"highway": "primary"
+},
+{
+"id": "w100.2r",
+"from": "n4",
+"to": "n3",
+"length_km": 24.255442,
+"surface": "asphalt",
+"offroad": false,
+"requires_4wd": false,
+"no_coverage": false,
+"sor": false,
+"open_terrain": false,
+"restricted": false,
+"zone": null,
+"coords": [
+[
+52.0,
+43.6
+],
+[
+51.7,
+43.62
+]
+],
+"name": "A-1",
+"highway": "primary"
+},
+{
+"id": "w101.0",
+"from": "n3",
+"to": "n5",
+"length_km": 24.462918,
+"surface": "offroad",
+"offroad": true,
+"requires_4wd": true,
+"no_coverage": false,
+"sor": false,
+"open_terrain": true,
+"restricted": false,
+"zone": null,
+"coords": [
+[
+51.7,
+43.62
+],
+[
+51.7,
+43.4
+]
+],
+"name": "",
+"highway": "track"
+},
+{
+"id": "w101.0r",
+"from": "n5",
+"to": "n3",
+"length_km": 24.462918,
+"surface": "offroad",
+"offroad": true,
+"requires_4wd": true,
+"no_coverage": false,
+"sor": false,
+"open_terrain": true,
+"restricted": false,
+"zone": null,
+"coords": [
+[
+51.7,
+43.4
+],
+[
+51.7,
+43.62
+]
+],
+"name": "",
+"highway": "track"
+},
+{
+"id": "w105.0",
+"from": "n2",
+"to": "n5",
+"length_km": 37.692952,
+"surface": "grader",
+"offroad": false,
+"requires_4wd": false,
+"no_coverage": false,
+"sor": false,
+"open_terrain": false,
+"restricted": false,
+"zone": null,
+"coords": [
+[
+51.4,
+43.66
+],
+[
+51.7,
+43.4
+]
+],
+"name": "",
+"highway": "tertiary"
+}
+],
+"places": [
+{
+"id": "osm:n7",
+"names": {
+"ru": [
+"Helios"
+],
+"kk": [
+"Helios"
+],
+"en": [
+"Helios"
+]
+},
+"coordinates": [
+51.71,
+43.63
+],
+"type": "fuel",
+"synthetic": false,
+"source": "OpenStreetMap contributors (ODbL 1.0), extract t.osm.pbf",
+"source_date": "2026-11-30",
+"fields": {
+"description": {
+"ru": "АЗС по данным OpenStreetMap (amenity=fuel). Наличие топлива не проверено.",
+"kk": "OpenStreetMap деректері бойынша жқс (amenity=fuel). Жанармайдың бар-жоғы тексерілмеген.",
+"en": "Fuel station according to OpenStreetMap (amenity=fuel). Fuel availability is not verified."
+}
+},
+"node": "n3"
+},
+{
+"id": "osm:n12",
+"names": {
+"ru": [
+"Бекет-Ата"
+],
+"kk": [
+"Бекет-Ата"
+],
+"en": [
+"Beket-Ata",
+"Бекет-Ата"
+]
+},
+"coordinates": [
+51.705,
+43.405
+],
+"type": "sacred",
+"synthetic": false,
+"source": "OpenStreetMap contributors (ODbL 1.0), extract t.osm.pbf",
+"source_date": "2026-11-30",
+"fields": {
+"description": {
+"ru": "Сакральное место по данным OpenStreetMap (amenity=place_of_worship). Правила посещения в базе отсутствуют - уточните на месте.",
+"kk": "OpenStreetMap деректері бойынша киелі орын (amenity=place_of_worship). Келу ережелері базада жоқ - орнында нақтылаңыз.",
+"en": "Sacred site according to OpenStreetMap (amenity=place_of_worship). Visiting rules are not in the database - ask on site."
+}
+},
+"node": "n5"
+},
+{
+"id": "osm:n8",
+"names": {
+"ru": [
+"Шетпе"
+],
+"kk": [
+"Шетпе"
+],
+"en": [
+"Shetpe",
+"Шетпе"
+]
+},
+"coordinates": [
+52.01,
+43.61
+],
+"type": "settlement",
+"synthetic": false,
+"source": "OpenStreetMap contributors (ODbL 1.0), extract t.osm.pbf",
+"source_date": "2026-11-30",
+"fields": {
+"description": {
+"ru": "Населённый пункт по данным OpenStreetMap (place=village).",
+"kk": "OpenStreetMap деректері бойынша елді мекен (place=village).",
+"en": "Settlement according to OpenStreetMap (place=village)."
+}
+},
+"node": "n4"
+},
+{
+"id": "osm:n11",
+"names": {
+"ru": [
+"Источник воды #11"
+],
+"kk": [
+"Су көзі #11"
+],
+"en": [
+"Water point #11"
+]
+},
+"coordinates": [
+51.69,
+43.41
+],
+"type": "water",
+"synthetic": false,
+"source": "OpenStreetMap contributors (ODbL 1.0), extract t.osm.pbf",
+"source_date": "2026-11-30",
+"fields": {
+"description": {
+"ru": "Источник воды по данным OpenStreetMap (natural=spring). Пригодность воды для питья не проверена.",
+"kk": "OpenStreetMap деректері бойынша су көзі (natural=spring). Судың ішуге жарамдылығы тексерілмеген.",
+"en": "Water point according to OpenStreetMap (natural=spring). Whether the water is drinkable is not verified."
+}
+},
+"node": "n5"
+}
+],
+"mitigations": [
+{
+"code": "fuel_at_start",
+"factor": "fuel_gap",
+"param": "",
+"condition": "starts_at_trip_start and fixable_by_full_tank",
+"text": {
+"ru": "Пополните запас топлива до выезда.",
+"kk": "Жолға шығар алдында жанармай қорын толықтырыңыз.",
+"en": "Refuel before departure."
+}
+},
+{
+"code": "carry_extra_fuel",
+"factor": "fuel_gap",
+"param": "{shortfall_km}",
+"condition": "not fixable_by_full_tank",
+"text": {
+"ru": "Даже полного бака не хватит с запасом: возьмите канистры (ещё {param} км хода) или выберите маршрут с заправкой.",
+"kk": "Толық бак та жеткіліксіз: канистра алыңыз (тағы {param} км жүріс) немесе жанармай бекеті бар маршрутты таңдаңыз.",
+"en": "Even a full tank leaves no margin: carry canisters (another {param} km of range) or choose a route with a fuel stop."
+}
+},
+{
+"code": "leave_route_plan",
+"factor": "no_coverage_long",
+"param": "",
+"condition": "always",
+"text": {
+"ru": "Оставьте маршрут и контрольное время близким, возьмите спутниковый мессенджер.",
+"kk": "Маршрут пен бақылау уақытын жақындарыңызға қалдырыңыз, спутниктік байланыс құралын алыңыз.",
+"en": "Leave your route and control time with someone you trust and carry a satellite messenger."
+}
+},
+{
+"code": "avoid_wet_sor",
+"factor": "sor_wet",
+"param": "",
+"condition": "always",
+"text": {
+"ru": "Не езжайте через сор после дождя: выберите объезд или перенесите поездку.",
+"kk": "Жаңбырдан кейін сор арқылы жүрмеңіз: айналма жолды таңдаңыз немесе сапарды кейінге қалдырыңыз.",
+"en": "Do not cross the salt flat after rain: take a detour or postpone the trip."
+}
+},
+{
+"code": "depart_earlier",
+"factor": "after_sunset",
+"param": "{late_min}",
+"condition": "always",
+"text": {
+"ru": "Выезжайте раньше, чтобы прибыть до заката (не меньше чем на {param} мин).",
+"kk": "Күн батқанша жету үшін ертерек шығыңыз (кемінде {param} мин бұрын).",
+"en": "Leave earlier to arrive before sunset (at least {param} min earlier)."
+}
+},
+{
+"code": "carry_water",
+"factor": "heat_water",
+"param": "{need_l}",
+"condition": "always",
+"text": {
+"ru": "Возьмите ещё не менее {param} л воды (5 л на человека в сутки).",
+"kk": "Кемінде тағы {param} л су алыңыз (адам басына тәулігіне 5 л).",
+"en": "Bring at least {param} L more water (5 L per person per day)."
+}
+},
+{
+"code": "second_vehicle",
+"factor": "single_vehicle_offroad",
+"param": "",
+"condition": "always",
+"text": {
+"ru": "Едьте минимум двумя машинами по бездорожью без связи.",
+"kk": "Байланыс жоқ жолсыз жерлерде кемінде екі көлікпен жүріңіз.",
+"en": "Travel with at least two vehicles on off-road stretches without signal."
+}
+},
+{
+"code": "use_4wd",
+"factor": "vehicle_mismatch",
+"param": "",
+"condition": "always",
+"text": {
+"ru": "Для этого участка нужен полноприводный автомобиль.",
+"kk": "Бұл учаскеге толық жетекті көлік қажет.",
+"en": "This section requires a 4WD vehicle."
+}
+},
+{
+"code": "split_day",
+"factor": "long_drive",
+"param": "",
+"condition": "always",
+"text": {
+"ru": "Разбейте день: больше 8 часов за рулём опасно. Запланируйте ночёвку или смену водителя.",
+"kk": "Күнді бөліңіз: рульде 8 сағаттан артық отыру қауіпті. Түнеу немесе жүргізушіні ауыстыруды жоспарлаңыз.",
+"en": "Split the day: more than 8 hours of driving is risky. Plan an overnight stop or a driver change."
+}
+},
+{
+"code": "wait_out_wind",
+"factor": "wind_dust",
+"param": "",
+"condition": "always",
+"text": {
+"ru": "При сильном ветре на открытой местности переждите порывы, закройте окна, снизьте скорость.",
+"kk": "Ашық жерде қатты жел болса, екпінін күтіңіз, терезелерді жабыңыз, жылдамдықты азайтыңыз.",
+"en": "In strong wind on open terrain, wait out the gusts, close windows and slow down."
+}
+},
+{
+"code": "move_camp",
+"factor": "cliff_camp",
+"param": "{camp}",
+"condition": "always",
+"text": {
+"ru": "Перенесите стоянку дальше от обрыва — не ближе 30 м.",
+"kk": "Тұрақты жар жиегінен алысырақ көшіріңіз — 30 м-ден жақын емес.",
+"en": "Move the camp further from the cliff edge — at least 30 m away."
+}
+},
+{
+"code": "check_permit",
+"factor": "permit_required",
+"param": "{zone}",
+"condition": "always",
+"text": {
+"ru": "Проверьте требования к пропуску в зону до выезда.",
+"kk": "Жолға шықпас бұрын аймаққа рұқсат талаптарын тексеріңіз.",
+"en": "Check the zone's permit requirements before departure."
+}
+},
+{
+"code": "follow_site_rules",
+"factor": "sacred_site_rules",
+"param": "{place}",
+"condition": "always",
+"text": {
+"ru": "Соблюдайте правила посещения святыни (см. запись места).",
+"kk": "Киелі орынға бару ережелерін сақтаңыз (орын жазбасын қараңыз).",
+"en": "Follow the site's visiting rules (see the place record)."
+}
+}
+],
+"cliffs": []
+}
+],
+"assess": [
+{
+"name": "tests/test_t001.py::test_assess_t001_exact",
+"ds": 0,
+"trip": {
+"trip_id": "T-001",
+"days": [
+{
+"day": 1,
+"nodes": [
+"A",
+"C"
+],
+"start_at": "2026-11-28T14:00:00+05:00",
+"stops": [],
+"night_windows": [
+{
+"node": "C",
+"sunset_at": "2026-11-28T17:00:00+05:00",
+"next_sunrise_at": "2026-11-29T08:00:00+05:00"
+}
+]
+}
+],
+"vehicle": {
+"drive": "4WD",
+"full_range_km": 200,
+"fuel_fraction": 0.5
+},
+"vehicles": 1,
+"people": 2,
+"water_l": 12,
+"weather": {
+"temp_c": 18,
+"gust_m_s": 3,
+"rain_72h_mm": 0
+}
+},
+"expected": {
+"trip_id": "T-001",
+"risk": "red",
+"segments": [
+{
+"id": "A-C",
+"distance_km": 90,
+"drive_min": 120
+}
+],
+"factors": [
+{
+"code": "fuel_gap",
+"segment": "A-C",
+"day": 1,
+"evidence": {
+"distance_km": 90,
+"available_range_km": 100
+}
+}
+],
+"mitigations": [
+{
+"code": "fuel_at_start"
+}
+],
+"summary_ru": "На старте доступно 100 км хода. До конца маршрута 90 км без заправки. Пополните запас топлива до выезда.",
+"summary_kk": "Жолға шыққанда 100 км жүріс қоры бар. Маршрут соңына дейін жанармай құйылмайтын 90 км. Жолға шығар алдында жанармай қорын толықтырыңыз.",
+"summary_en": "The 90 km route exceeds 80% of the available 100 km range. Refuel before departure."
+}
+},
+{
+"name": "tests/test_appendix_a.py::test_fuel_exactly_80_percent_is_not_a_gap",
+"ds": 1,
+"trip": {
+"trip_id": "T-001",
+"days": [
+{
+"day": 1,
+"nodes": [
+"A",
+"C"
+],
+"start_at": "2026-11-28T14:00:00+05:00",
+"stops": [],
+"night_windows": [
+{
+"node": "C",
+"sunset_at": "2026-11-28T17:00:00+05:00",
+"next_sunrise_at": "2026-11-29T08:00:00+05:00"
+}
+]
+}
+],
+"vehicle": {
+"drive": "4WD",
+"full_range_km": 200,
+"fuel_fraction": 0.5625
+},
+"vehicles": 1,
+"people": 2,
+"water_l": 12,
+"weather": {
+"temp_c": 18,
+"gust_m_s": 3,
+"rain_72h_mm": 0
+}
+},
+"expected": {
+"trip_id": "T-001",
+"risk": "green",
+"segments": [
+{
+"id": "A-C",
+"distance_km": 90,
+"drive_min": 120
+}
+],
+"factors": [],
+"mitigations": [],
+"summary_ru": "Факторов риска не выявлено.",
+"summary_kk": "Қауіп факторлары анықталмады.",
+"summary_en": "No risk factors found."
+}
+},
+{
+"name": "tests/test_appendix_a.py::test_sor_5mm_no_factor_6mm_red",
+"ds": 2,
+"trip": {
+"trip_id": "T-X",
+"days": [
+{
+"day": 1,
+"nodes": [
+"A",
+"B"
+],
+"start_at": "2026-11-28T14:00:00+05:00",
+"stops": []
+}
+],
+"vehicle": {
+"drive": "4WD",
+"full_range_km": 200,
+"fuel_fraction": 1.0
+},
+"vehicles": 1,
+"people": 2,
+"water_l": 40,
+"weather": {
+"temp_c": 18,
+"gust_m_s": 3,
+"rain_72h_mm": 5
+}
+},
+"expected": {
+"trip_id": "T-X",
+"risk": "green",
+"segments": [
+{
+"id": "A-B",
+"distance_km": 30,
+"drive_min": 60
+}
+],
+"factors": [],
+"mitigations": [],
+"summary_ru": "Факторов риска не выявлено.",
+"summary_kk": "Қауіп факторлары анықталмады.",
+"summary_en": "No risk factors found."
+}
+},
+{
+"name": "tests/test_appendix_a.py::test_sor_5mm_no_factor_6mm_red",
+"ds": 2,
+"trip": {
+"trip_id": "T-X",
+"days": [
+{
+"day": 1,
+"nodes": [
+"A",
+"B"
+],
+"start_at": "2026-11-28T14:00:00+05:00",
+"stops": []
+}
+],
+"vehicle": {
+"drive": "4WD",
+"full_range_km": 200,
+"fuel_fraction": 1.0
+},
+"vehicles": 1,
+"people": 2,
+"water_l": 40,
+"weather": {
+"temp_c": 18,
+"gust_m_s": 3,
+"rain_72h_mm": 6
+}
+},
+"expected": {
+"trip_id": "T-X",
+"risk": "red",
+"segments": [
+{
+"id": "A-B",
+"distance_km": 30,
+"drive_min": 60
+}
+],
+"factors": [
+{
+"code": "sor_wet",
+"segment": "S",
+"day": 1,
+"evidence": {
+"rain_72h_mm": 6
+}
+}
+],
+"mitigations": [
+{
+"code": "avoid_wet_sor"
+}
+],
+"summary_ru": "Ребро S (день 1) идёт по сору, осадки за 72 ч — 6 мм (порог 5 мм). Не езжайте через сор после дождя: выберите объезд или перенесите поездку.",
+"summary_kk": "S жолы (1-күн) сор арқылы өтеді, 72 сағаттағы жауын-шашын — 6 мм (шегі 5 мм). Жаңбырдан кейін сор арқылы жүрмеңіз: айналма жолды таңдаңыз немесе сапарды кейінге қалдырыңыз.",
+"summary_en": "Edge S (day 1) crosses a salt flat after 6 mm of rain in 72 h (threshold 5 mm). Do not cross the salt flat after rain: take a detour or postpone the trip."
+}
+},
+{
+"name": "tests/test_appendix_a.py::test_arrival_0030_after_sunset_yellow",
+"ds": 1,
+"trip": {
+"trip_id": "T-X",
+"days": [
+{
+"day": 1,
+"nodes": [
+"A",
+"C"
+],
+"start_at": "2026-11-28T22:30:00+05:00",
+"stops": [],
+"night_windows": [
+{
+"node": "C",
+"sunset_at": "2026-11-28T17:00:00+05:00",
+"next_sunrise_at": "2026-11-29T08:00:00+05:00"
+}
+]
+}
+],
+"vehicle": {
+"drive": "4WD",
+"full_range_km": 200,
+"fuel_fraction": 1.0
+},
+"vehicles": 1,
+"people": 2,
+"water_l": 40,
+"weather": {
+"temp_c": 18,
+"gust_m_s": 3,
+"rain_72h_mm": 0
+}
+},
+"expected": {
+"trip_id": "T-X",
+"risk": "yellow",
+"segments": [
+{
+"id": "A-C",
+"distance_km": 90,
+"drive_min": 120
+}
+],
+"factors": [
+{
+"code": "after_sunset",
+"segment": "C",
+"day": 1,
+"evidence": {
+"arrival_at": "2026-11-29T00:30:00+05:00",
+"sunset_at": "2026-11-28T17:00:00+05:00",
+"next_sunrise_at": "2026-11-29T08:00:00+05:00"
+}
+}
+],
+"mitigations": [
+{
+"code": "depart_earlier",
+"param": "450"
+}
+],
+"summary_ru": "Прибытие в C в 00:30, после заката (17:00). Выезжайте раньше, чтобы прибыть до заката (не меньше чем на 450 мин).",
+"summary_kk": "C нүктесіне 00:30-де жетесіз, күн батқаннан кейін (17:00). Күн батқанша жету үшін ертерек шығыңыз (кемінде 450 мин бұрын).",
+"summary_en": "Arrival at C at 00:30, after sunset (17:00). Leave earlier to arrive before sunset (at least 450 min earlier)."
+}
+},
+{
+"name": "tests/test_appendix_a.py::test_arrival_exactly_at_sunset_no_factor",
+"ds": 1,
+"trip": {
+"trip_id": "T-X",
+"days": [
+{
+"day": 1,
+"nodes": [
+"A",
+"C"
+],
+"start_at": "2026-11-28T15:00:00+05:00",
+"stops": [],
+"night_windows": [
+{
+"node": "C",
+"sunset_at": "2026-11-28T17:00:00+05:00",
+"next_sunrise_at": "2026-11-29T08:00:00+05:00"
+}
+]
+}
+],
+"vehicle": {
+"drive": "4WD",
+"full_range_km": 200,
+"fuel_fraction": 1.0
+},
+"vehicles": 1,
+"people": 2,
+"water_l": 40,
+"weather": {
+"temp_c": 18,
+"gust_m_s": 3,
+"rain_72h_mm": 0
+}
+},
+"expected": {
+"trip_id": "T-X",
+"risk": "green",
+"segments": [
+{
+"id": "A-C",
+"distance_km": 90,
+"drive_min": 120
+}
+],
+"factors": [],
+"mitigations": [],
+"summary_ru": "Факторов риска не выявлено.",
+"summary_kk": "Қауіп факторлары анықталмады.",
+"summary_en": "No risk factors found."
+}
+},
+{
+"name": "tests/test_appendix_a.py::test_arrival_exactly_at_sunrise_no_factor",
+"ds": 1,
+"trip": {
+"trip_id": "T-X",
+"days": [
+{
+"day": 1,
+"nodes": [
+"A",
+"C"
+],
+"start_at": "2026-11-29T06:00:00+05:00",
+"stops": [],
+"night_windows": [
+{
+"node": "C",
+"sunset_at": "2026-11-28T17:00:00+05:00",
+"next_sunrise_at": "2026-11-29T08:00:00+05:00"
+}
+]
+}
+],
+"vehicle": {
+"drive": "4WD",
+"full_range_km": 200,
+"fuel_fraction": 1.0
+},
+"vehicles": 1,
+"people": 2,
+"water_l": 40,
+"weather": {
+"temp_c": 18,
+"gust_m_s": 3,
+"rain_72h_mm": 0
+}
+},
+"expected": {
+"trip_id": "T-X",
+"risk": "green",
+"segments": [
+{
+"id": "A-C",
+"distance_km": 90,
+"drive_min": 120
+}
+],
+"factors": [],
+"mitigations": [],
+"summary_ru": "Факторов риска не выявлено.",
+"summary_kk": "Қауіп факторлары анықталмады.",
+"summary_en": "No risk factors found."
+}
+},
+{
+"name": "tests/test_appendix_a.py::test_single_vehicle_offroad_without_coverage_120km_red",
+"ds": 3,
+"trip": {
+"trip_id": "T-X",
+"days": [
+{
+"day": 1,
+"nodes": [
+"A",
+"B"
+],
+"start_at": "2026-11-28T14:00:00+05:00",
+"stops": []
+}
+],
+"vehicle": {
+"drive": "4WD",
+"full_range_km": 500,
+"fuel_fraction": 1.0
+},
+"vehicles": 1,
+"people": 2,
+"water_l": 40,
+"weather": {
+"temp_c": 18,
+"gust_m_s": 3,
+"rain_72h_mm": 0
+}
+},
+"expected": {
+"trip_id": "T-X",
+"risk": "red",
+"segments": [
+{
+"id": "A-B",
+"distance_km": 120,
+"drive_min": 480
+}
+],
+"factors": [
+{
+"code": "single_vehicle_offroad",
+"segment": "X",
+"day": 1,
+"evidence": {
+"vehicles": 1
+}
+},
+{
+"code": "no_coverage_long",
+"segment": "A-B",
+"day": 1,
+"evidence": {
+"distance_km": 120,
+"drive_min": 480
+}
+}
+],
+"mitigations": [
+{
+"code": "second_vehicle"
+},
+{
+"code": "leave_route_plan"
+}
+],
+"summary_ru": "Одна машина на бездорожье без связи (ребро X). Участок A-B: 120 км (480 мин) без мобильной связи. Едьте минимум двумя машинами по бездорожью без связи. Оставьте маршрут и контрольное время близким, возьмите спутниковый мессенджер.",
+"summary_kk": "Байланыссыз жолсыз жерде бір ғана көлік (X жолы). A-B учаскесі: ұялы байланыссыз 120 км (480 мин). Байланыс жоқ жолсыз жерлерде кемінде екі көлікпен жүріңіз. Маршрут пен бақылау уақытын жақындарыңызға қалдырыңыз, спутниктік байланыс құралын алыңыз.",
+"summary_en": "A single vehicle on an off-road edge without signal (X). Section A-B: 120 km (480 min) without mobile signal. Travel with at least two vehicles on off-road stretches without signal. Leave your route and control time with someone you trust and carry a satellite messenger."
+}
+},
+{
+"name": "tests/test_appendix_a.py::test_camp_30m_no_factor_29m_yellow",
+"ds": 1,
+"trip": {
+"trip_id": "T-X",
+"days": [
+{
+"day": 1,
+"nodes": [
+"A",
+"C"
+],
+"start_at": "2026-11-28T14:00:00+05:00",
+"stops": []
+}
+],
+"vehicle": {
+"drive": "4WD",
+"full_range_km": 200,
+"fuel_fraction": 1.0
+},
+"vehicles": 1,
+"people": 2,
+"water_l": 40,
+"weather": {
+"temp_c": 18,
+"gust_m_s": 3,
+"rain_72h_mm": 0
+},
+"camps": [
+{
+"id": "K1",
+"day": 1,
+"node": "C",
+"cliff_distance_m": 30
+}
+]
+},
+"expected": {
+"trip_id": "T-X",
+"risk": "green",
+"segments": [
+{
+"id": "A-C",
+"distance_km": 90,
+"drive_min": 120
+}
+],
+"factors": [],
+"mitigations": [],
+"summary_ru": "Факторов риска не выявлено.",
+"summary_kk": "Қауіп факторлары анықталмады.",
+"summary_en": "No risk factors found."
+}
+},
+{
+"name": "tests/test_appendix_a.py::test_camp_30m_no_factor_29m_yellow",
+"ds": 1,
+"trip": {
+"trip_id": "T-X",
+"days": [
+{
+"day": 1,
+"nodes": [
+"A",
+"C"
+],
+"start_at": "2026-11-28T14:00:00+05:00",
+"stops": []
+}
+],
+"vehicle": {
+"drive": "4WD",
+"full_range_km": 200,
+"fuel_fraction": 1.0
+},
+"vehicles": 1,
+"people": 2,
+"water_l": 40,
+"weather": {
+"temp_c": 18,
+"gust_m_s": 3,
+"rain_72h_mm": 0
+},
+"camps": [
+{
+"id": "K1",
+"day": 1,
+"node": "C",
+"cliff_distance_m": 29
+}
+]
+},
+"expected": {
+"trip_id": "T-X",
+"risk": "yellow",
+"segments": [
+{
+"id": "A-C",
+"distance_km": 90,
+"drive_min": 120
+}
+],
+"factors": [
+{
+"code": "cliff_camp",
+"segment": "K1",
+"day": 1,
+"evidence": {
+"cliff_distance_m": 29
+}
+}
+],
+"mitigations": [
+{
+"code": "move_camp",
+"param": "K1"
+}
+],
+"summary_ru": "Стоянка K1 в 29 м от обрыва (нужно не меньше 30 м). Перенесите стоянку дальше от обрыва — не ближе 30 м.",
+"summary_kk": "K1 тұрағы жардан 29 м қашықтықта (кемінде 30 м керек). Тұрақты жар жиегінен алысырақ көшіріңіз — 30 м-ден жақын емес.",
+"summary_en": "Camp K1 is 29 m from a cliff edge (at least 30 m needed). Move the camp further from the cliff edge — at least 30 m away."
+}
+},
+{
+"name": "tests/test_appendix_a.py::test_sacred_site_only_is_green_with_rules_from_record",
+"ds": 4,
+"trip": {
+"trip_id": "T-X",
+"days": [
+{
+"day": 1,
+"nodes": [
+"A",
+"C"
+],
+"start_at": "2026-11-28T14:00:00+05:00",
+"stops": []
+}
+],
+"vehicle": {
+"drive": "4WD",
+"full_range_km": 200,
+"fuel_fraction": 1.0
+},
+"vehicles": 1,
+"people": 2,
+"water_l": 40,
+"weather": {
+"temp_c": 18,
+"gust_m_s": 3,
+"rain_72h_mm": 0
+}
+},
+"expected": {
+"trip_id": "T-X",
+"risk": "green",
+"segments": [
+{
+"id": "A-C",
+"distance_km": 90,
+"drive_min": 120
+}
+],
+"factors": [
+{
+"code": "sacred_site_rules",
+"segment": "S1",
+"day": 1,
+"evidence": {
+"place": "S1",
+"rules_ref": "kb:place:S1#rules"
+}
+}
+],
+"mitigations": [
+{
+"code": "follow_site_rules",
+"param": "S1"
+}
+],
+"summary_ru": "В маршруте сакральное место Святыня S1. Тестовое правило: соблюдайте тишину. Соблюдайте правила посещения святыни (см. запись места).",
+"summary_kk": "Маршрутта киелі орын бар: S1 киелі орны. Сынақ ережесі: тыныштық сақтаңыз. Киелі орынға бару ережелерін сақтаңыз (орын жазбасын қараңыз).",
+"summary_en": "The route includes the sacred site Sacred site S1. Test rule: keep quiet. Follow the site's visiting rules (see the place record)."
+}
+},
+{
+"name": "tests/test_engine_rules.py::test_t002_same_sor_two_days_counts_only_wet_day",
+"ds": 2,
+"trip": {
+"trip_id": "T-002",
+"days": [
+{
+"day": 1,
+"nodes": [
+"A",
+"B"
+],
+"start_at": "2026-11-28T09:00:00+05:00",
+"weather": {
+"temp_c": 15,
+"gust_m_s": 3,
+"rain_72h_mm": 0
+}
+},
+{
+"day": 2,
+"nodes": [
+"A",
+"B"
+],
+"start_at": "2026-11-29T09:00:00+05:00",
+"weather": {
+"temp_c": 15,
+"gust_m_s": 3,
+"rain_72h_mm": 6
+}
+}
+],
+"vehicle": {
+"drive": "4WD",
+"full_range_km": 500,
+"fuel_fraction": 1.0
+},
+"vehicles": 1,
+"people": 2,
+"water_l": 40,
+"weather": {
+"temp_c": 18,
+"gust_m_s": 3,
+"rain_72h_mm": 0
+}
+},
+"expected": {
+"trip_id": "T-002",
+"risk": "red",
+"segments": [
+{
+"id": "A-B",
+"distance_km": 30,
+"drive_min": 60
+},
+{
+"id": "A-B",
+"distance_km": 30,
+"drive_min": 60
+}
+],
+"factors": [
+{
+"code": "sor_wet",
+"segment": "S",
+"day": 2,
+"evidence": {
+"rain_72h_mm": 6
+}
+}
+],
+"mitigations": [
+{
+"code": "avoid_wet_sor"
+}
+],
+"summary_ru": "Ребро S (день 2) идёт по сору, осадки за 72 ч — 6 мм (порог 5 мм). Не езжайте через сор после дождя: выберите объезд или перенесите поездку.",
+"summary_kk": "S жолы (2-күн) сор арқылы өтеді, 72 сағаттағы жауын-шашын — 6 мм (шегі 5 мм). Жаңбырдан кейін сор арқылы жүрмеңіз: айналма жолды таңдаңыз немесе сапарды кейінге қалдырыңыз.",
+"summary_en": "Edge S (day 2) crosses a salt flat after 6 mm of rain in 72 h (threshold 5 mm). Do not cross the salt flat after rain: take a detour or postpone the trip."
+}
+},
+{
+"name": "tests/test_engine_rules.py::test_segment_weather_overrides_day_weather",
+"ds": 2,
+"trip": {
+"trip_id": "T-X",
+"days": [
+{
+"day": 1,
+"nodes": [
+"A",
+"B"
+],
+"start_at": "2026-11-28T14:00:00+05:00",
+"stops": [],
+"segment_weather": {
+"S": {
+"rain_72h_mm": 7
+}
+}
+}
+],
+"vehicle": {
+"drive": "4WD",
+"full_range_km": 200,
+"fuel_fraction": 1.0
+},
+"vehicles": 1,
+"people": 2,
+"water_l": 40,
+"weather": {
+"temp_c": 15,
+"gust_m_s": 3,
+"rain_72h_mm": 0
+}
+},
+"expected": {
+"trip_id": "T-X",
+"risk": "red",
+"segments": [
+{
+"id": "A-B",
+"distance_km": 30,
+"drive_min": 60
+}
+],
+"factors": [
+{
+"code": "sor_wet",
+"segment": "S",
+"day": 1,
+"evidence": {
+"rain_72h_mm": 7
+}
+}
+],
+"mitigations": [
+{
+"code": "avoid_wet_sor"
+}
+],
+"summary_ru": "Ребро S (день 1) идёт по сору, осадки за 72 ч — 7 мм (порог 5 мм). Не езжайте через сор после дождя: выберите объезд или перенесите поездку.",
+"summary_kk": "S жолы (1-күн) сор арқылы өтеді, 72 сағаттағы жауын-шашын — 7 мм (шегі 5 мм). Жаңбырдан кейін сор арқылы жүрмеңіз: айналма жолды таңдаңыз немесе сапарды кейінге қалдырыңыз.",
+"summary_en": "Edge S (day 1) crosses a salt flat after 7 mm of rain in 72 h (threshold 5 mm). Do not cross the salt flat after rain: take a detour or postpone the trip."
+}
+},
+{
+"name": "tests/test_engine_rules.py::test_missing_value_gives_insufficient_data_not_green",
+"ds": 1,
+"trip": {
+"trip_id": "T-001",
+"days": [
+{
+"day": 1,
+"nodes": [
+"A",
+"C"
+],
+"start_at": "2026-11-28T14:00:00+05:00",
+"stops": [],
+"night_windows": [
+{
+"node": "C",
+"sunset_at": "2026-11-28T17:00:00+05:00",
+"next_sunrise_at": "2026-11-29T08:00:00+05:00"
+}
+]
+}
+],
+"vehicle": {
+"drive": "4WD",
+"full_range_km": 200
+},
+"vehicles": 1,
+"people": 2,
+"water_l": 12,
+"weather": {
+"temp_c": 18,
+"gust_m_s": 3,
+"rain_72h_mm": 0
+}
+},
+"expected": {
+"trip_id": "T-001",
+"risk": "insufficient_data",
+"missing": [
+"vehicle.fuel_fraction"
+],
+"segments": [],
+"factors": [],
+"mitigations": [],
+"summary_ru": "Недостаточно данных для оценки. Не хватает: vehicle.fuel_fraction.",
+"summary_kk": "Бағалау үшін деректер жеткіліксіз. Жетіспейді: vehicle.fuel_fraction.",
+"summary_en": "Not enough data to assess this trip. Missing: vehicle.fuel_fraction."
+}
+},
+{
+"name": "tests/test_engine_rules.py::test_unknown_node_and_no_route_are_named",
+"ds": 1,
+"trip": {
+"trip_id": "T-X",
+"days": [
+{
+"day": 1,
+"nodes": [
+"A",
+"Z"
+],
+"start_at": "2026-11-28T14:00:00+05:00",
+"stops": []
+}
+],
+"vehicle": {
+"drive": "4WD",
+"full_range_km": 200,
+"fuel_fraction": 1.0
+},
+"vehicles": 1,
+"people": 2,
+"water_l": 40,
+"weather": {
+"temp_c": 18,
+"gust_m_s": 3,
+"rain_72h_mm": 0
+}
+},
+"expected": {
+"trip_id": "T-X",
+"risk": "insufficient_data",
+"missing": [
+"node Z (not in graph)"
+],
+"segments": [],
+"factors": [],
+"mitigations": [],
+"summary_ru": "Недостаточно данных для оценки. Не хватает: node Z (not in graph).",
+"summary_kk": "Бағалау үшін деректер жеткіліксіз. Жетіспейді: node Z (not in graph).",
+"summary_en": "Not enough data to assess this trip. Missing: node Z (not in graph)."
+}
+},
+{
+"name": "tests/test_engine_rules.py::test_unknown_node_and_no_route_are_named",
+"ds": 1,
+"trip": {
+"trip_id": "T-X",
+"days": [
+{
+"day": 1,
+"nodes": [
+"C",
+"A"
+],
+"start_at": "2026-11-28T14:00:00+05:00",
+"stops": []
+}
+],
+"vehicle": {
+"drive": "4WD",
+"full_range_km": 200,
+"fuel_fraction": 1.0
+},
+"vehicles": 1,
+"people": 2,
+"water_l": 40,
+"weather": {
+"temp_c": 18,
+"gust_m_s": 3,
+"rain_72h_mm": 0
+}
+},
+"expected": {
+"trip_id": "T-X",
+"risk": "insufficient_data",
+"missing": [
+"route C->A (no path in graph)"
+],
+"segments": [],
+"factors": [],
+"mitigations": [],
+"summary_ru": "Недостаточно данных для оценки. Не хватает: route C->A (no path in graph).",
+"summary_kk": "Бағалау үшін деректер жеткіліксіз. Жетіспейді: route C->A (no path in graph).",
+"summary_en": "Not enough data to assess this trip. Missing: route C->A (no path in graph)."
+}
+},
+{
+"name": "tests/test_engine_rules.py::test_refuel_at_available_station_splits_interval",
+"ds": 5,
+"trip": {
+"trip_id": "T-X",
+"days": [
+{
+"day": 1,
+"nodes": [
+"A",
+"C"
+],
+"start_at": "2026-11-28T14:00:00+05:00",
+"stops": []
+}
+],
+"vehicle": {
+"drive": "4WD",
+"full_range_km": 200,
+"fuel_fraction": 1.0
+},
+"vehicles": 1,
+"people": 2,
+"water_l": 40,
+"weather": {
+"temp_c": 18,
+"gust_m_s": 3,
+"rain_72h_mm": 0
+},
+"fuel_available": [
+"B"
+]
+},
+"expected": {
+"trip_id": "T-X",
+"risk": "green",
+"segments": [
+{
+"id": "A-C",
+"distance_km": 300,
+"drive_min": 300
+}
+],
+"factors": [],
+"mitigations": [],
+"summary_ru": "Факторов риска не выявлено.",
+"summary_kk": "Қауіп факторлары анықталмады.",
+"summary_en": "No risk factors found."
+}
+},
+{
+"name": "tests/test_engine_rules.py::test_refuel_at_available_station_splits_interval",
+"ds": 5,
+"trip": {
+"trip_id": "T-X",
+"days": [
+{
+"day": 1,
+"nodes": [
+"A",
+"C"
+],
+"start_at": "2026-11-28T14:00:00+05:00",
+"stops": []
+}
+],
+"vehicle": {
+"drive": "4WD",
+"full_range_km": 200,
+"fuel_fraction": 1.0
+},
+"vehicles": 1,
+"people": 2,
+"water_l": 40,
+"weather": {
+"temp_c": 18,
+"gust_m_s": 3,
+"rain_72h_mm": 0
+}
+},
+"expected": {
+"trip_id": "T-X",
+"risk": "red",
+"segments": [
+{
+"id": "A-C",
+"distance_km": 300,
+"drive_min": 300
+}
+],
+"factors": [
+{
+"code": "fuel_gap",
+"segment": "A-C",
+"day": 1,
+"evidence": {
+"distance_km": 300,
+"available_range_km": 200
+}
+}
+],
+"mitigations": [
+{
+"code": "carry_extra_fuel",
+"param": "140"
+}
+],
+"summary_ru": "На старте доступно 200 км хода. До конца маршрута 300 км без заправки. Даже полного бака не хватит с запасом: возьмите канистры (ещё 140 км хода) или выберите маршрут с заправкой.",
+"summary_kk": "Жолға шыққанда 200 км жүріс қоры бар. Маршрут соңына дейін жанармай құйылмайтын 300 км. Толық бак та жеткіліксіз: канистра алыңыз (тағы 140 км жүріс) немесе жанармай бекеті бар маршрутты таңдаңыз.",
+"summary_en": "The 300 km route exceeds 80% of the available 200 km range. Even a full tank leaves no margin: carry canisters (another 140 km of range) or choose a route with a fuel stop."
+}
+},
+{
+"name": "tests/test_engine_rules.py::test_no_coverage_run_sums_adjacent_edges",
+"ds": 6,
+"trip": {
+"trip_id": "T-X",
+"days": [
+{
+"day": 1,
+"nodes": [
+"A",
+"C"
+],
+"start_at": "2026-11-28T14:00:00+05:00",
+"stops": []
+}
+],
+"vehicle": {
+"drive": "4WD",
+"full_range_km": 500,
+"fuel_fraction": 1.0
+},
+"vehicles": 1,
+"people": 2,
+"water_l": 40,
+"weather": {
+"temp_c": 18,
+"gust_m_s": 3,
+"rain_72h_mm": 0
+}
+},
+"expected": {
+"trip_id": "T-X",
+"risk": "yellow",
+"segments": [
+{
+"id": "A-C",
+"distance_km": 110,
+"drive_min": 110
+}
+],
+"factors": [
+{
+"code": "no_coverage_long",
+"segment": "A-C",
+"day": 1,
+"evidence": {
+"distance_km": 110,
+"drive_min": 110
+}
+}
+],
+"mitigations": [
+{
+"code": "leave_route_plan"
+}
+],
+"summary_ru": "Участок A-C: 110 км (110 мин) без мобильной связи. Оставьте маршрут и контрольное время близким, возьмите спутниковый мессенджер.",
+"summary_kk": "A-C учаскесі: ұялы байланыссыз 110 км (110 мин). Маршрут пен бақылау уақытын жақындарыңызға қалдырыңыз, спутниктік байланыс құралын алыңыз.",
+"summary_en": "Section A-C: 110 km (110 min) without mobile signal. Leave your route and control time with someone you trust and carry a satellite messenger."
+}
+},
+{
+"name": "tests/test_engine_rules.py::test_no_coverage_exactly_100km_and_time_rule",
+"ds": 7,
+"trip": {
+"trip_id": "T-X",
+"days": [
+{
+"day": 1,
+"nodes": [
+"A",
+"B"
+],
+"start_at": "2026-11-28T14:00:00+05:00",
+"stops": []
+}
+],
+"vehicle": {
+"drive": "4WD",
+"full_range_km": 500,
+"fuel_fraction": 1.0
+},
+"vehicles": 1,
+"people": 2,
+"water_l": 40,
+"weather": {
+"temp_c": 18,
+"gust_m_s": 3,
+"rain_72h_mm": 0
+}
+},
+"expected": {
+"trip_id": "T-X",
+"risk": "green",
+"segments": [
+{
+"id": "A-B",
+"distance_km": 100,
+"drive_min": 100
+}
+],
+"factors": [],
+"mitigations": [],
+"summary_ru": "Факторов риска не выявлено.",
+"summary_kk": "Қауіп факторлары анықталмады.",
+"summary_en": "No risk factors found."
+}
+},
+{
+"name": "tests/test_engine_rules.py::test_no_coverage_exactly_100km_and_time_rule",
+"ds": 8,
+"trip": {
+"trip_id": "T-X",
+"days": [
+{
+"day": 1,
+"nodes": [
+"A",
+"B"
+],
+"start_at": "2026-11-28T14:00:00+05:00",
+"stops": []
+}
+],
+"vehicle": {
+"drive": "4WD",
+"full_range_km": 500,
+"fuel_fraction": 1.0
+},
+"vehicles": 2,
+"people": 2,
+"water_l": 40,
+"weather": {
+"temp_c": 18,
+"gust_m_s": 3,
+"rain_72h_mm": 0
+}
+},
+"expected": {
+"trip_id": "T-X",
+"risk": "yellow",
+"segments": [
+{
+"id": "A-B",
+"distance_km": 31,
+"drive_min": 124
+}
+],
+"factors": [
+{
+"code": "no_coverage_long",
+"segment": "A-B",
+"day": 1,
+"evidence": {
+"distance_km": 31,
+"drive_min": 124
+}
+}
+],
+"mitigations": [
+{
+"code": "leave_route_plan"
+}
+],
+"summary_ru": "Участок A-B: 31 км (124 мин) без мобильной связи. Оставьте маршрут и контрольное время близким, возьмите спутниковый мессенджер.",
+"summary_kk": "A-B учаскесі: ұялы байланыссыз 31 км (124 мин). Маршрут пен бақылау уақытын жақындарыңызға қалдырыңыз, спутниктік байланыс құралын алыңыз.",
+"summary_en": "Section A-B: 31 km (124 min) without mobile signal. Leave your route and control time with someone you trust and carry a satellite messenger."
+}
+},
+{
+"name": "tests/test_engine_rules.py::test_long_drive_threshold",
+"ds": 9,
+"trip": {
+"trip_id": "T-X",
+"days": [
+{
+"day": 1,
+"nodes": [
+"A",
+"B"
+],
+"start_at": "2026-11-28T14:00:00+05:00",
+"stops": []
+}
+],
+"vehicle": {
+"drive": "4WD",
+"full_range_km": 1000,
+"fuel_fraction": 1.0
+},
+"vehicles": 1,
+"people": 2,
+"water_l": 40,
+"weather": {
+"temp_c": 18,
+"gust_m_s": 3,
+"rain_72h_mm": 0
+}
+},
+"expected": {
+"trip_id": "T-X",
+"risk": "green",
+"segments": [
+{
+"id": "A-B",
+"distance_km": 480,
+"drive_min": 480
+}
+],
+"factors": [],
+"mitigations": [],
+"summary_ru": "Факторов риска не выявлено.",
+"summary_kk": "Қауіп факторлары анықталмады.",
+"summary_en": "No risk factors found."
+}
+},
+{
+"name": "tests/test_engine_rules.py::test_long_drive_threshold",
+"ds": 10,
+"trip": {
+"trip_id": "T-X",
+"days": [
+{
+"day": 1,
+"nodes": [
+"A",
+"B"
+],
+"start_at": "2026-11-28T14:00:00+05:00",
+"stops": []
+}
+],
+"vehicle": {
+"drive": "4WD",
+"full_range_km": 1000,
+"fuel_fraction": 1.0
+},
+"vehicles": 1,
+"people": 2,
+"water_l": 40,
+"weather": {
+"temp_c": 18,
+"gust_m_s": 3,
+"rain_72h_mm": 0
+}
+},
+"expected": {
+"trip_id": "T-X",
+"risk": "yellow",
+"segments": [
+{
+"id": "A-B",
+"distance_km": 481,
+"drive_min": 481
+}
+],
+"factors": [
+{
+"code": "long_drive",
+"segment": "day",
+"day": 1,
+"evidence": {
+"drive_min": 481
+}
+}
+],
+"mitigations": [
+{
+"code": "split_day"
+}
+],
+"summary_ru": "День 1: 481 мин за рулём (порог 480). Разбейте день: больше 8 часов за рулём опасно. Запланируйте ночёвку или смену водителя.",
+"summary_kk": "1-күн: рульде 481 мин (шегі 480). Күнді бөліңіз: рульде 8 сағаттан артық отыру қауіпті. Түнеу немесе жүргізушіні ауыстыруды жоспарлаңыз.",
+"summary_en": "Day 1: 481 min of driving (threshold 480). Split the day: more than 8 hours of driving is risky. Plan an overnight stop or a driver change."
+}
+},
+{
+"name": "tests/test_engine_rules.py::test_heat_water",
+"ds": 1,
+"trip": {
+"trip_id": "T-X",
+"days": [
+{
+"day": 1,
+"nodes": [
+"A",
+"C"
+],
+"start_at": "2026-11-28T14:00:00+05:00",
+"stops": []
+}
+],
+"vehicle": {
+"drive": "4WD",
+"full_range_km": 200,
+"fuel_fraction": 1.0
+},
+"vehicles": 1,
+"people": 2,
+"water_l": 9,
+"weather": {
+"temp_c": 39,
+"gust_m_s": 3,
+"rain_72h_mm": 0
+}
+},
+"expected": {
+"trip_id": "T-X",
+"risk": "yellow",
+"segments": [
+{
+"id": "A-C",
+"distance_km": 90,
+"drive_min": 120
+}
+],
+"factors": [
+{
+"code": "heat_water",
+"segment": "A-C",
+"day": 1,
+"evidence": {
+"temp_c": 39,
+"water_l_per_person_day": 4.5
+}
+}
+],
+"mitigations": [
+{
+"code": "carry_water",
+"param": "1"
+}
+],
+"summary_ru": "Жара 39 °C, воды 4,5 л на человека в сутки (нужно не меньше 5 л). Возьмите ещё не менее 1 л воды (5 л на человека в сутки).",
+"summary_kk": "Ыстық 39 °C, адам басына тәулігіне 4,5 л су (кемінде 5 л керек). Кемінде тағы 1 л су алыңыз (адам басына тәулігіне 5 л).",
+"summary_en": "Heat of 39 °C with 4.5 L of water per person per day (at least 5 L needed). Bring at least 1 L more water (5 L per person per day)."
+}
+},
+{
+"name": "tests/test_engine_rules.py::test_heat_water",
+"ds": 1,
+"trip": {
+"trip_id": "T-X",
+"days": [
+{
+"day": 1,
+"nodes": [
+"A",
+"C"
+],
+"start_at": "2026-11-28T14:00:00+05:00",
+"stops": []
+}
+],
+"vehicle": {
+"drive": "4WD",
+"full_range_km": 200,
+"fuel_fraction": 1.0
+},
+"vehicles": 1,
+"people": 2,
+"water_l": 10,
+"weather": {
+"temp_c": 39,
+"gust_m_s": 3,
+"rain_72h_mm": 0
+}
+},
+"expected": {
+"trip_id": "T-X",
+"risk": "green",
+"segments": [
+{
+"id": "A-C",
+"distance_km": 90,
+"drive_min": 120
+}
+],
+"factors": [],
+"mitigations": [],
+"summary_ru": "Факторов риска не выявлено.",
+"summary_kk": "Қауіп факторлары анықталмады.",
+"summary_en": "No risk factors found."
+}
+},
+{
+"name": "tests/test_engine_rules.py::test_heat_water",
+"ds": 1,
+"trip": {
+"trip_id": "T-X",
+"days": [
+{
+"day": 1,
+"nodes": [
+"A",
+"C"
+],
+"start_at": "2026-11-28T14:00:00+05:00",
+"stops": []
+}
+],
+"vehicle": {
+"drive": "4WD",
+"full_range_km": 200,
+"fuel_fraction": 1.0
+},
+"vehicles": 1,
+"people": 2,
+"water_l": 9,
+"weather": {
+"temp_c": 38,
+"gust_m_s": 3,
+"rain_72h_mm": 0
+}
+},
+"expected": {
+"trip_id": "T-X",
+"risk": "green",
+"segments": [
+{
+"id": "A-C",
+"distance_km": 90,
+"drive_min": 120
+}
+],
+"factors": [],
+"mitigations": [],
+"summary_ru": "Факторов риска не выявлено.",
+"summary_kk": "Қауіп факторлары анықталмады.",
+"summary_en": "No risk factors found."
+}
+},
+{
+"name": "tests/test_engine_rules.py::test_wind_dust_and_vehicle_mismatch_and_permit",
+"ds": 11,
+"trip": {
+"trip_id": "T-X",
+"days": [
+{
+"day": 1,
+"nodes": [
+"A",
+"D"
+],
+"start_at": "2026-11-28T14:00:00+05:00",
+"stops": []
+}
+],
+"vehicle": {
+"drive": "4WD",
+"full_range_km": 200,
+"fuel_fraction": 1.0
+},
+"vehicles": 1,
+"people": 2,
+"water_l": 40,
+"weather": {
+"temp_c": 18,
+"gust_m_s": 15,
+"rain_72h_mm": 0
+}
+},
+"expected": {
+"trip_id": "T-X",
+"risk": "yellow",
+"segments": [
+{
+"id": "A-D",
+"distance_km": 60,
+"drive_min": 60
+}
+],
+"factors": [
+{
+"code": "permit_required",
+"segment": "Z1",
+"day": 1,
+"evidence": {
+"zone": "Z1"
+}
+}
+],
+"mitigations": [
+{
+"code": "check_permit",
+"param": "Z1"
+}
+],
+"summary_ru": "Маршрут входит в зону Z1, для неё нужен пропуск. Проверьте требования к пропуску в зону до выезда.",
+"summary_kk": "Маршрут Z1 аймағына кіреді, оған рұқсат қажет. Жолға шықпас бұрын аймаққа рұқсат талаптарын тексеріңіз.",
+"summary_en": "The route enters zone Z1, which requires a permit. Check the zone's permit requirements before departure."
+}
+},
+{
+"name": "tests/test_engine_rules.py::test_wind_dust_and_vehicle_mismatch_and_permit",
+"ds": 11,
+"trip": {
+"trip_id": "T-X",
+"days": [
+{
+"day": 1,
+"nodes": [
+"A",
+"D"
+],
+"start_at": "2026-11-28T14:00:00+05:00",
+"stops": []
+}
+],
+"vehicle": {
+"drive": "2WD",
+"full_range_km": 200,
+"fuel_fraction": 1.0
+},
+"vehicles": 1,
+"people": 2,
+"water_l": 40,
+"weather": {
+"temp_c": 18,
+"gust_m_s": 16,
+"rain_72h_mm": 0
+}
+},
+"expected": {
+"trip_id": "T-X",
+"risk": "red",
+"segments": [
+{
+"id": "A-D",
+"distance_km": 60,
+"drive_min": 60
+}
+],
+"factors": [
+{
+"code": "wind_dust",
+"segment": "o",
+"day": 1,
+"evidence": {
+"gust_m_s": 16
+}
+},
+{
+"code": "vehicle_mismatch",
+"segment": "r",
+"day": 1,
+"evidence": {
+"drive": "2WD"
+}
+},
+{
+"code": "permit_required",
+"segment": "Z1",
+"day": 1,
+"evidence": {
+"zone": "Z1"
+}
+}
+],
+"mitigations": [
+{
+"code": "wait_out_wind"
+},
+{
+"code": "use_4wd"
+},
+{
+"code": "check_permit",
+"param": "Z1"
+}
+],
+"summary_ru": "Порывы ветра 16 м/с на открытом ребре o (порог 15 м/с). Ребро r требует полного привода, у машины 2WD. Маршрут входит в зону Z1, для неё нужен пропуск. При сильном ветре на открытой местности переждите порывы, закройте окна, снизьте скорость. Для этого участка нужен полноприводный автомобиль. Проверьте требования к пропуску в зону до выезда.",
+"summary_kk": "o ашық жолында жел екпіні 16 м/с (шегі 15 м/с). r жолына толық жетек қажет, көлікте 2WD. Маршрут Z1 аймағына кіреді, оған рұқсат қажет. Ашық жерде қатты жел болса, екпінін күтіңіз, терезелерді жабыңыз, жылдамдықты азайтыңыз. Бұл учаскеге толық жетекті көлік қажет. Жолға шықпас бұрын аймаққа рұқсат талаптарын тексеріңіз.",
+"summary_en": "Wind gusts of 16 m/s on open edge o (threshold 15 m/s). Edge r requires 4WD; the vehicle is 2WD. The route enters zone Z1, which requires a permit. In strong wind on open terrain, wait out the gusts, close windows and slow down. This section requires a 4WD vehicle. Check the zone's permit requirements before departure."
+}
+},
+{
+"name": "tests/test_engine_rules.py::test_astronomical_sunset_fallback_for_settlement",
+"ds": 12,
+"trip": {
+"trip_id": "T-X",
+"days": [
+{
+"day": 1,
+"nodes": [
+"A",
+"B"
+],
+"start_at": "2026-11-28T18:30:00+05:00",
+"stops": []
+}
+],
+"vehicle": {
+"drive": "4WD",
+"full_range_km": 200,
+"fuel_fraction": 1.0
+},
+"vehicles": 1,
+"people": 2,
+"water_l": 40,
+"weather": {
+"temp_c": 18,
+"gust_m_s": 3,
+"rain_72h_mm": 0
+},
+"point_types": {
+"B": "settlement"
+}
+},
+"expected": {
+"trip_id": "T-X",
+"risk": "yellow",
+"segments": [
+{
+"id": "A-B",
+"distance_km": 60,
+"drive_min": 60
+}
+],
+"factors": [
+{
+"code": "after_sunset",
+"segment": "B",
+"day": 1,
+"evidence": {
+"arrival_at": "2026-11-28T19:30:00+05:00",
+"sunset_at": "2026-11-28T17:58:18+05:00",
+"next_sunrise_at": "2026-11-29T08:43:22+05:00"
+}
+}
+],
+"mitigations": [
+{
+"code": "depart_earlier",
+"param": "92"
+}
+],
+"summary_ru": "Прибытие в B в 19:30, после заката (17:58). Выезжайте раньше, чтобы прибыть до заката (не меньше чем на 92 мин).",
+"summary_kk": "B нүктесіне 19:30-де жетесіз, күн батқаннан кейін (17:58). Күн батқанша жету үшін ертерек шығыңыз (кемінде 92 мин бұрын).",
+"summary_en": "Arrival at B at 19:30, after sunset (17:58). Leave earlier to arrive before sunset (at least 92 min earlier)."
+}
+},
+{
+"name": "tests/test_engine_rules.py::test_astronomical_sunset_fallback_for_settlement",
+"ds": 12,
+"trip": {
+"trip_id": "T-X",
+"days": [
+{
+"day": 1,
+"nodes": [
+"A",
+"B"
+],
+"start_at": "2026-11-28T12:00:00+05:00",
+"stops": []
+}
+],
+"vehicle": {
+"drive": "4WD",
+"full_range_km": 200,
+"fuel_fraction": 1.0
+},
+"vehicles": 1,
+"people": 2,
+"water_l": 40,
+"weather": {
+"temp_c": 18,
+"gust_m_s": 3,
+"rain_72h_mm": 0
+},
+"point_types": {
+"B": "settlement"
+}
+},
+"expected": {
+"trip_id": "T-X",
+"risk": "green",
+"segments": [
+{
+"id": "A-B",
+"distance_km": 60,
+"drive_min": 60
+}
+],
+"factors": [],
+"mitigations": [],
+"summary_ru": "Факторов риска не выявлено.",
+"summary_kk": "Қауіп факторлары анықталмады.",
+"summary_en": "No risk factors found."
+}
+},
+{
+"name": "tests/test_engine_rules.py::test_settlement_without_window_or_coordinates_is_insufficient",
+"ds": 1,
+"trip": {
+"trip_id": "T-X",
+"days": [
+{
+"day": 1,
+"nodes": [
+"A",
+"C"
+],
+"start_at": "2026-11-28T14:00:00+05:00",
+"stops": []
+}
+],
+"vehicle": {
+"drive": "4WD",
+"full_range_km": 200,
+"fuel_fraction": 1.0
+},
+"vehicles": 1,
+"people": 2,
+"water_l": 40,
+"weather": {
+"temp_c": 18,
+"gust_m_s": 3,
+"rain_72h_mm": 0
+},
+"point_types": {
+"C": "settlement"
+}
+},
+"expected": {
+"trip_id": "T-X",
+"risk": "insufficient_data",
+"missing": [
+"days[0].night_windows for C (or coordinates of C)"
+],
+"segments": [],
+"factors": [],
+"mitigations": [],
+"summary_ru": "Недостаточно данных для оценки. Не хватает: days[0].night_windows for C (or coordinates of C).",
+"summary_kk": "Бағалау үшін деректер жеткіліксіз. Жетіспейді: days[0].night_windows for C (or coordinates of C).",
+"summary_en": "Not enough data to assess this trip. Missing: days[0].night_windows for C (or coordinates of C)."
+}
+},
+{
+"name": "tests/test_engine_rules.py::test_stops_delay_arrival_but_not_drive_time",
+"ds": 1,
+"trip": {
+"trip_id": "T-X",
+"days": [
+{
+"day": 1,
+"nodes": [
+"A",
+"C"
+],
+"start_at": "2026-11-28T15:00:00+05:00",
+"stops": [
+{
+"node": "B",
+"duration_min": 30
+}
+],
+"night_windows": [
+{
+"node": "C",
+"sunset_at": "2026-11-28T17:00:00+05:00",
+"next_sunrise_at": "2026-11-29T08:00:00+05:00"
+}
+]
+}
+],
+"vehicle": {
+"drive": "4WD",
+"full_range_km": 200,
+"fuel_fraction": 1.0
+},
+"vehicles": 1,
+"people": 2,
+"water_l": 40,
+"weather": {
+"temp_c": 18,
+"gust_m_s": 3,
+"rain_72h_mm": 0
+}
+},
+"expected": {
+"trip_id": "T-X",
+"risk": "yellow",
+"segments": [
+{
+"id": "A-C",
+"distance_km": 90,
+"drive_min": 120
+}
+],
+"factors": [
+{
+"code": "after_sunset",
+"segment": "C",
+"day": 1,
+"evidence": {
+"arrival_at": "2026-11-28T17:30:00+05:00",
+"sunset_at": "2026-11-28T17:00:00+05:00",
+"next_sunrise_at": "2026-11-29T08:00:00+05:00"
+}
+}
+],
+"mitigations": [
+{
+"code": "depart_earlier",
+"param": "30"
+}
+],
+"summary_ru": "Прибытие в C в 17:30, после заката (17:00). Выезжайте раньше, чтобы прибыть до заката (не меньше чем на 30 мин).",
+"summary_kk": "C нүктесіне 17:30-де жетесіз, күн батқаннан кейін (17:00). Күн батқанша жету үшін ертерек шығыңыз (кемінде 30 мин бұрын).",
+"summary_en": "Arrival at C at 17:30, after sunset (17:00). Leave earlier to arrive before sunset (at least 30 min earlier)."
+}
+},
+{
+"name": "tests/test_engine_rules.py::test_same_factor_same_place_same_day_counted_once",
+"ds": 13,
+"trip": {
+"trip_id": "T-X",
+"days": [
+{
+"day": 1,
+"nodes": [
+"A",
+"B",
+"A",
+"B"
+],
+"start_at": "2026-11-28T14:00:00+05:00",
+"stops": []
+}
+],
+"vehicle": {
+"drive": "4WD",
+"full_range_km": 500,
+"fuel_fraction": 1.0
+},
+"vehicles": 1,
+"people": 2,
+"water_l": 40,
+"weather": {
+"temp_c": 18,
+"gust_m_s": 3,
+"rain_72h_mm": 0
+}
+},
+"expected": {
+"trip_id": "T-X",
+"risk": "yellow",
+"segments": [
+{
+"id": "A-B",
+"distance_km": 10,
+"drive_min": 40
+},
+{
+"id": "B-A",
+"distance_km": 10,
+"drive_min": 40
+},
+{
+"id": "A-B",
+"distance_km": 10,
+"drive_min": 40
+}
+],
+"factors": [
+{
+"code": "single_vehicle_offroad",
+"segment": "x1",
+"day": 1,
+"evidence": {
+"vehicles": 1
+}
+},
+{
+"code": "single_vehicle_offroad",
+"segment": "x2",
+"day": 1,
+"evidence": {
+"vehicles": 1
+}
+}
+],
+"mitigations": [
+{
+"code": "second_vehicle"
+}
+],
+"summary_ru": "Одна машина на бездорожье без связи (ребро x1). Одна машина на бездорожье без связи (ребро x2). Едьте минимум двумя машинами по бездорожью без связи.",
+"summary_kk": "Байланыссыз жолсыз жерде бір ғана көлік (x1 жолы). Байланыссыз жолсыз жерде бір ғана көлік (x2 жолы). Байланыс жоқ жолсыз жерлерде кемінде екі көлікпен жүріңіз.",
+"summary_en": "A single vehicle on an off-road edge without signal (x1). A single vehicle on an off-road edge without signal (x2). Travel with at least two vehicles on off-road stretches without signal."
+}
+}
+],
+"route": [
+{
+"name": "tests/test_nav.py::test_straight_route_has_depart_and_arrive_only",
+"ds": 14,
+"points": [
+{
+"lat": 43.65,
+"lon": 51.15
+},
+{
+"place": "osm:n8"
+}
+],
+"drive": "4WD",
+"expected": {
+"distance_km": 68.946,
+"drive_min": 68.9,
+"edges": [
+"w100.0",
+"w100.1",
+"w100.2"
+],
+"snapped": [
+{
+"node": "n1",
+"distance_km": 0.0
+},
+{
+"node": "n4",
+"distance_km": 0.0
+}
+],
+"legs": [
+{
+"from": "n1",
+"to": "n4",
+"distance_km": 68.946,
+"drive_min": 68.9
+}
+],
+"surfaces_km": {
+"asphalt": 68.946
+},
+"steps": [
+{
+"type": "depart",
+"modifier": null,
+"distance_km": 68.946,
+"road": "A-1",
+"surface": "asphalt",
+"instruction": {
+"ru": "Начните движение по «A-1»",
+"kk": "«A-1» бойынша жолға шығыңыз",
+"en": "Head off on A-1"
+}
+},
+{
+"type": "arrive",
+"modifier": null,
+"distance_km": 0.0,
+"road": "A-1",
+"surface": "asphalt",
+"instruction": {
+"ru": "Вы прибыли",
+"kk": "Сіз келдіңіз",
+"en": "You have arrived"
+}
+}
+]
+}
+},
+{
+"name": "tests/test_nav.py::test_turn_at_junction_and_2wd_avoids_4wd_track",
+"ds": 14,
+"points": [
+{
+"node": "n1"
+},
+{
+"node": "n5"
+}
+],
+"drive": "2WD",
+"expected": {
+"distance_km": 57.836,
+"drive_min": 76.7,
+"edges": [
+"w100.0",
+"w105.0"
+],
+"snapped": [
+{
+"node": "n1",
+"distance_km": 0.0
+},
+{
+"node": "n5",
+"distance_km": 0.0
+}
+],
+"legs": [
+{
+"from": "n1",
+"to": "n5",
+"distance_km": 57.836,
+"drive_min": 76.7
+}
+],
+"surfaces_km": {
+"asphalt": 20.143,
+"grader": 37.693
+},
+"steps": [
+{
+"type": "depart",
+"modifier": null,
+"distance_km": 20.143,
+"road": "A-1",
+"surface": "asphalt",
+"instruction": {
+"ru": "Начните движение по «A-1»",
+"kk": "«A-1» бойынша жолға шығыңыз",
+"en": "Head off on A-1"
+}
+},
+{
+"type": "turn",
+"modifier": "right",
+"distance_km": 37.693,
+"road": "",
+"surface": "grader",
+"instruction": {
+"ru": "Поверните направо",
+"kk": "Оңға бұрылыңыз",
+"en": "Turn right"
+}
+},
+{
+"type": "arrive",
+"modifier": null,
+"distance_km": 0.0,
+"road": "",
+"surface": "grader",
+"instruction": {
+"ru": "Вы прибыли",
+"kk": "Сіз келдіңіз",
+"en": "You have arrived"
+}
+}
+]
+}
+},
+{
+"name": "tests/test_nav.py::test_turn_at_junction_and_2wd_avoids_4wd_track",
+"ds": 14,
+"points": [
+{
+"node": "n5"
+},
+{
+"node": "n2"
+}
+],
+"drive": "2WD",
+"expected": {
+"distance_km": 49.01,
+"drive_min": 122.4,
+"edges": [
+"w101.0r",
+"w100.1r"
+],
+"snapped": [
+{
+"node": "n5",
+"distance_km": 0.0
+},
+{
+"node": "n2",
+"distance_km": 0.0
+}
+],
+"legs": [
+{
+"from": "n5",
+"to": "n2",
+"distance_km": 49.01,
+"drive_min": 122.4
+}
+],
+"surfaces_km": {
+"asphalt": 24.548,
+"offroad": 24.463
+},
+"steps": [
+{
+"type": "depart",
+"modifier": null,
+"distance_km": 24.463,
+"road": "",
+"surface": "offroad",
+"instruction": {
+"ru": "Начните движение по дороге",
+"kk": "жолмен бойынша жолға шығыңыз",
+"en": "Head off on the road"
+}
+},
+{
+"type": "turn",
+"modifier": "left",
+"distance_km": 24.548,
+"road": "A-1",
+"surface": "asphalt",
+"instruction": {
+"ru": "Поверните налево на «A-1»",
+"kk": "Солға бұрылыңыз, «A-1»",
+"en": "Turn left onto A-1"
+}
+},
+{
+"type": "arrive",
+"modifier": null,
+"distance_km": 0.0,
+"road": "A-1",
+"surface": "asphalt",
+"instruction": {
+"ru": "Вы прибыли",
+"kk": "Сіз келдіңіз",
+"en": "You have arrived"
+}
+}
+]
+}
+},
+{
+"name": "tests/test_nav.py::test_route_endpoint",
+"ds": 14,
+"points": [
+{
+"node": "n1"
+},
+{
+"node": "n4"
+}
+],
+"drive": "4WD",
+"expected": {
+"distance_km": 68.946,
+"drive_min": 68.9,
+"edges": [
+"w100.0",
+"w100.1",
+"w100.2"
+],
+"snapped": [
+{
+"node": "n1",
+"distance_km": 0.0
+},
+{
+"node": "n4",
+"distance_km": 0.0
+}
+],
+"legs": [
+{
+"from": "n1",
+"to": "n4",
+"distance_km": 68.946,
+"drive_min": 68.9
+}
+],
+"surfaces_km": {
+"asphalt": 68.946
+},
+"steps": [
+{
+"type": "depart",
+"modifier": null,
+"distance_km": 68.946,
+"road": "A-1",
+"surface": "asphalt",
+"instruction": {
+"ru": "Начните движение по «A-1»",
+"kk": "«A-1» бойынша жолға шығыңыз",
+"en": "Head off on A-1"
+}
+},
+{
+"type": "arrive",
+"modifier": null,
+"distance_km": 0.0,
+"road": "A-1",
+"surface": "asphalt",
+"instruction": {
+"ru": "Вы прибыли",
+"kk": "Сіз келдіңіз",
+"en": "You have arrived"
+}
+}
+]
+}
+}
+]
+}

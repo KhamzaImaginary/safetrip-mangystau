@@ -1,0 +1,39 @@
+name: safetrip
+description: SafeTrip Mangystau - offline trip-risk planner, navigation, Guide AI companion and SOS.
+publish_to: "none"
+version: 0.3.0+3
+
+environment:
+  sdk: ">=3.6.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  http: ^1.5.0          # optional server, weather forecast, Telegram (BSD-3-Clause, dart.dev)
+  sqflite: ^2.3.0       # shared SQLite schema + reading .mbtiles map files (BSD-2-Clause, tekartik.com)
+  path: ^1.9.0          # (BSD-3-Clause, dart.dev)
+  flutter_map: ^8.2.0   # offline map widget (BSD-3-Clause, fleaflet.dev)
+  latlong2: ">=0.9.1 <0.11.0"   # coordinates for flutter_map (Apache-2.0, femtopedia.de)
+  geolocator: ^14.0.0   # GPS position, works without internet (MIT, baseflow.com)
+  path_provider: ^2.1.5 # app documents folder (BSD-3-Clause, flutter.dev)
+  crypto: ^3.0.3        # SHA-256 check of downloaded package files (BSD-3-Clause, dart.dev)
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+  flutter_launcher_icons: ^0.14.4   # app icon from assets/icon (MIT, fluttercommunity.dev)
+
+flutter_launcher_icons:
+  android: "launcher_icon"
+  ios: false
+  image_path: "assets/icon/icon.png"
+  adaptive_icon_background: "#ffffff"
+  adaptive_icon_foreground: "assets/icon/foreground.png"
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/schemas/001_core.sql
+    - assets/logo.png
+    - assets/engine/

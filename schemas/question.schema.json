@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "safetrip/question.schema.json",
+  "title": "Question (one line of qa_*.jsonl)",
+  "type": "object",
+  "required": ["qid", "question"],
+  "properties": {
+    "qid": {"type": "string"},
+    "lang": {"enum": ["kk", "ru", "en"], "description": "Overrides automatic language detection"},
+    "question": {"type": "string"},
+    "context": {"type": "object", "properties": {
+      "trip_id": {"type": "string"},
+      "node": {"type": "string", "description": "Current location as a graph node"},
+      "now": {"type": "string"},
+      "target": {"type": "string"},
+      "fuel_fraction": {"type": "number", "minimum": 0, "maximum": 1}}}
+  }
+}

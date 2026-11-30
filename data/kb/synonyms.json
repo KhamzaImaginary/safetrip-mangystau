@@ -1,0 +1,13 @@
+{
+  "_note": "Place-name variants. Keys are canonical keys; 'place_id' links to kb/places.jsonl when a record exists (null = recognised name with no KB record yet). Variants for Bozzhyra are copied from the brief, section 9; Beket-Ata variants from the brief's own spellings plus Latin transliteration.",
+  "bozzhyra": {
+    "place_id": null,
+    "display": {"ru": "Бозжыра", "kk": "Бозжыра", "en": "Bozzhyra"},
+    "variants": ["Бозжыра", "Бозжира", "Bozzhyra", "Bozjyra", "Боджира"]
+  },
+  "beket_ata": {
+    "place_id": null,
+    "display": {"ru": "Бекет-Ата", "kk": "Бекет ата", "en": "Beket-Ata"},
+    "variants": ["Бекет-Ата", "Бекет Ата", "Бекет ата", "Beket-Ata", "Beket Ata"]
+  }
+}
